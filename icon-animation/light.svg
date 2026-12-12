@@ -1,0 +1,92 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    "Sent & delivered" - light only, the geometry never moves. 3.6s loop:
+      0-20%   a soft glint orbits the ring from its top tip, round the back, to its bottom tip (sent)
+      16-33%  the glint carries into the check, running up the short arm and out through the gap
+      31-46%  the check flares a lighter tint (delivered)
+      31-58%  two sonar ripples in a light brand tint (#7FD6F7, whitening as they fade) spread from the centre and land
+              on the ring's inner edge; light enough to glow on dark, heavy enough to show on white
+      58-100% rest on the exact static icon
+    Every effect layer has opacity="0" as a presentation attribute, so without CSS
+    (or with reduced motion) only the two #12B0EE paths of icon.svg render.
+  -->
+  <style>
+    .esg-orbit, .esg-spark, .esg-flash, .esg-ripple {
+      transform-box: view-box;
+      animation: 3.6s infinite both;
+    }
+    .esg-orbit { transform-origin: 256px 256px; animation-name: esg-orbit; }
+    .esg-spark { animation-name: esg-spark; animation-timing-function: linear; }
+    .esg-flash { animation-name: esg-flash; animation-timing-function: ease-out; }
+    .esg-ripple { transform-origin: 256px 256px; animation-name: esg-ripple; animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+    .esg-ripple + .esg-ripple { animation-name: esg-ripple-late; }
+
+    @keyframes esg-orbit {
+      0% { opacity: 1; transform: rotate(-20deg); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+      20% { opacity: 1; transform: rotate(-340deg); }
+      20.01%, 100% { opacity: 0; transform: rotate(-340deg); }
+    }
+    @keyframes esg-spark {
+      0%, 15.99% { opacity: 0; transform: translate(130px, 245px); }
+      16% { opacity: 1; transform: translate(130px, 245px); }
+      21.4% { transform: translate(227px, 340px); }
+      33% { opacity: 1; transform: translate(420px, 155px); }
+      33.01%, 100% { opacity: 0; transform: translate(420px, 155px); }
+    }
+    @keyframes esg-flash {
+      0%, 31% { opacity: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+      35% { opacity: .38; }
+      46%, 100% { opacity: 0; }
+    }
+    @keyframes esg-ripple {
+      0%, 31% { opacity: 0; transform: scale(.3); stroke-width: 34px; stroke: #7FD6F7; }
+      33% { opacity: 1; }
+      46% { opacity: .85; stroke: #7FD6F7; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+      54%, 100% { opacity: 0; transform: scale(1); stroke-width: 12px; stroke: #D6F2FD; }
+    }
+    @keyframes esg-ripple-late {
+      0%, 36% { opacity: 0; transform: scale(.3); stroke-width: 28px; stroke: #7FD6F7; }
+      38% { opacity: .85; }
+      51% { opacity: .7; stroke: #7FD6F7; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+      58%, 100% { opacity: 0; transform: scale(1); stroke-width: 9px; stroke: #D6F2FD; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .esg-orbit, .esg-spark, .esg-flash, .esg-ripple { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <radialGradient id="esg-glow">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95" />
+      <stop offset=".3" stop-color="#fff" stop-opacity=".8" />
+      <stop offset=".62" stop-color="#E3F6FE" stop-opacity=".35" />
+      <stop offset="1" stop-color="#E3F6FE" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="esg-ring-clip"><use href="#esg-ring" /></clipPath>
+    <clipPath id="esg-check-clip"><use href="#esg-check" /></clipPath>
+  </defs>
+
+  <!-- sonar ripples: r 180 lands just inside the ring's inner edge (r 187) -->
+  <circle class="esg-ripple" cx="256" cy="256" r="180" stroke="#7FD6F7" stroke-width="12" opacity="0" />
+  <circle class="esg-ripple" cx="256" cy="256" r="180" stroke="#7FD6F7" stroke-width="9" opacity="0" />
+
+  <path id="esg-check" fill-rule="evenodd" clip-rule="evenodd"
+    d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z"
+    fill="#12B0EE" />
+  <path id="esg-ring" fill-rule="evenodd" clip-rule="evenodd"
+    d="M256 68.9231C152.68 68.9231 68.9231 152.68 68.9231 256C68.9231 359.32 152.68 443.077 256 443.077C300.584 443.077 341.442 427.524 373.58 401.518C388.375 389.546 410.074 391.834 422.047 406.63C434.019 421.425 431.731 443.125 416.935 455.097C372.976 490.669 316.932 512 256 512C114.615 512 0 397.385 0 256C0 114.615 114.615 0 256 0C316.932 0 372.976 21.3311 416.935 56.903C431.731 68.8754 434.019 90.5749 422.047 105.37C410.074 120.166 388.375 122.454 373.58 110.482C341.442 84.4757 300.584 68.9231 256 68.9231Z"
+    fill="#12B0EE" />
+
+  <!-- broad glint riding the ring's centreline (r 221.5): its bright core spans the ring's full
+       thickness and fades over ~60deg of arc, clipped to the ring -->
+  <g clip-path="url(#esg-ring-clip)">
+    <circle class="esg-orbit" cx="477.5" cy="256" r="124" fill="url(#esg-glow)" opacity="0" />
+  </g>
+
+  <!-- glint running along the check, then the delivered flare -->
+  <g clip-path="url(#esg-check-clip)">
+    <circle class="esg-spark" r="88" fill="url(#esg-glow)" opacity="0" />
+    <rect class="esg-flash" x="130" y="160" width="280" height="230" fill="#fff" opacity="0" />
+  </g>
+</svg>

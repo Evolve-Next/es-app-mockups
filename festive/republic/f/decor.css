@@ -1,0 +1,339 @@
+/* Republic Day · F · The lit avenue. Kartavya Path at dusk: two rows of warm lamps receding between dark
+   trees to a lit horizon, bottom-anchored in the hero, with a lamp in the header and a quiet light line
+   under it. No memorial, flag, emblem or chakra: place and light only.
+   Festival colours: dusk #070C1E / #101A3C, lamp amber #FFD98C / #FFCA7A, brass #C9A227, green #0B2117.
+   Overlays are pointer-events:none; motion is opacity/transform and stops under reduced motion. */
+
+/* ── Public · hero scene ────────────────────────────────────────────────── */
+
+.xfr-scene {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Evening gathers at the foot of the photo */
+.xfr-dusk {
+  background:
+    radial-gradient(42% 46% at 12% 100%, rgba(255, 153, 51, 0.14), rgba(255, 153, 51, 0) 72%),
+    radial-gradient(42% 46% at 88% 100%, rgba(19, 136, 8, 0.12), rgba(19, 136, 8, 0) 72%),
+    linear-gradient(180deg, rgba(7, 12, 30, 0) 0%, rgba(7, 12, 30, 0.16) 48%, rgba(7, 12, 30, 0.58) 100%);
+  inset: 0;
+  position: absolute;
+}
+
+.xfr-avenue {
+  animation: xfr-in 1s ease-out both;
+  aspect-ratio: 340 / 470;
+  bottom: 0;
+  height: clamp(240px, 40vh, 380px);
+  /* feathered on every side so the drawing melts into the photo instead of reading as a pasted panel */
+  -webkit-mask-image: radial-gradient(62% 78% at 50% 100%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(62% 78% at 50% 100%, #000 52%, transparent 100%);
+  pointer-events: none;
+  position: absolute;
+  right: clamp(0px, 1.4%, 16px);
+}
+
+.xfr-avenue svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+/* ── Seam and the mobile condensation ──────────────────────────────────── */
+
+.xfr-seam {
+  background:
+    linear-gradient(180deg, rgba(255, 202, 122, 0) 4%, rgba(255, 202, 122, 0.36) 32%, rgba(201, 162, 39, 0.14) 56%, rgba(19, 136, 8, 0.22) 78%, rgba(19, 136, 8, 0) 97%);
+  bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  right: var(--panel-edge, 475px);
+  top: 0;
+  width: 1px;
+}
+
+.xfr-seam::before {
+  background: linear-gradient(90deg, rgba(255, 202, 122, 0), rgba(255, 202, 122, 0.13));
+  bottom: 0;
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 12px;
+}
+
+@media (max-width: 899.98px) {
+  .xfr-seam { display: none; }
+}
+
+.xfr-band {
+  background:
+    radial-gradient(52% 260% at 78% 100%, rgba(255, 202, 122, 0.32), transparent 68%),
+    radial-gradient(26% 200% at 8% 100%, rgba(19, 136, 8, 0.24), transparent 72%),
+    linear-gradient(180deg, #101a3c, #070c1e);
+  height: 28px;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 6;
+}
+
+.xfr-band::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 218, 0.5), transparent);
+  bottom: 0;
+  content: "";
+  height: 1px;
+  left: 12%;
+  position: absolute;
+  right: 12%;
+}
+
+.xfr-band-arch {
+  bottom: 2px;
+  color: #e8dcc2;
+  display: block;
+  height: 24px;
+  position: absolute;
+  right: 16px;
+  width: 30px;
+}
+
+.xfr-band-arch svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+/* ── Header · lamp and light line ──────────────────────────────────────── */
+
+.xfr-lamp {
+  display: block;
+  height: 46px;
+  pointer-events: none;
+  width: 24px;
+}
+
+.xfr-lamp svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.xfr-lamp-glow {
+  animation: xfr-glow 4.6s ease-in-out -1.2s infinite alternate;
+}
+
+.xfr-haze {
+  height: 16px;
+  pointer-events: none;
+  position: relative;
+  width: 100%;
+}
+
+.xfr-haze::after {
+  background: linear-gradient(90deg, rgba(255, 226, 173, 0), rgba(255, 226, 173, 0.26) 18%, rgba(255, 246, 218, 0.3) 52%, rgba(255, 226, 173, 0.22) 82%, rgba(255, 226, 173, 0));
+  bottom: 0;
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+
+.xfr-mote {
+  border-radius: 50%;
+  height: 13px;
+  pointer-events: none;
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+  width: 58px;
+}
+
+.xfr-mote-amber {
+  animation: xfr-breathe 5.4s ease-in-out -1.2s infinite alternate;
+  background: radial-gradient(closest-side, rgba(255, 202, 122, 0.52), rgba(255, 202, 122, 0));
+  left: 32%;
+}
+
+.xfr-mote-green {
+  animation: xfr-breathe 6.2s ease-in-out -3s infinite alternate;
+  background: radial-gradient(closest-side, rgba(19, 136, 8, 0.38), rgba(19, 136, 8, 0));
+  left: 74%;
+}
+
+/* ── Greeting (dashboards) ──────────────────────────────────────────────── */
+
+.xfr-greeting {
+  align-items: center;
+  animation: xfr-greet 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #ff9933 6%, transparent), transparent 52%),
+    var(--bg-surface);
+  border: 1px solid color-mix(in srgb, #c9a227 34%, var(--border-main));
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 8px 10px 8px 14px;
+  pointer-events: none;
+  position: relative;
+}
+
+.xfr-greeting::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 153, 51, 0.6), rgba(201, 162, 39, 0.5), rgba(19, 136, 8, 0.55), transparent);
+  border-radius: 2px;
+  content: "";
+  height: 2px;
+  left: 18px;
+  position: absolute;
+  right: 18px;
+  top: -1px;
+}
+
+.xfr-g-icon {
+  color: #b08a4a;
+  display: block;
+  flex: none;
+  height: 34px;
+  width: 44px;
+}
+
+.xfr-g-icon svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.xfr-g-text {
+  color: var(--text-primary-main);
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 0;
+  min-width: 0;
+}
+
+.xfr-g-text b {
+  color: var(--text-primary);
+  display: inline;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.25;
+  margin-right: 6px;
+}
+
+.xfr-g-close {
+  align-items: center;
+  align-self: center;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 44px;
+  justify-content: center;
+  margin: -2px -4px -2px 0;
+  padding: 0;
+  pointer-events: auto;
+  width: 44px;
+}
+
+.xfr-g-close:hover {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+
+.xfr-g-close:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 2px;
+}
+
+.xfr-greeting.xfr-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+[data-theme="dark"] .xfr-greeting {
+  background:
+    linear-gradient(180deg, rgba(255, 153, 51, 0.07), transparent 52%),
+    var(--bg-surface);
+  border-color: color-mix(in srgb, #c9a227 30%, var(--border-main));
+}
+
+[data-theme="dark"] .xfr-g-icon { color: #d8b06a; }
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+
+@keyframes xfr-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes xfr-glow {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes xfr-breathe {
+  from { opacity: 0.45; }
+  to { opacity: 0.95; }
+}
+
+@keyframes xfr-greet {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 640px) {
+  .xfr-greeting { gap: 12px; }
+}
+
+.xfr-avenue.xfr-still,
+.xfr-still .xfr-avenue,
+.xfr-avenue.xfr-still *,
+.xfr-still .xfr-lamp-glow,
+.xfr-still .xfr-mote,
+.xfr-haze.xfr-still *,
+.xfr-greeting.xfr-still,
+.xfr-greeting.xfr-still * {
+  animation: none;
+}
+
+.xfr-avenue.xfr-still,
+.xfr-still .xfr-avenue,
+.xfr-greeting.xfr-still,
+.xfr-still .xfr-greeting {
+  opacity: 1;
+  transform: none;
+}
+
+.xfr-still .xfr-lamp-glow { opacity: 1; }
+.xfr-still .xfr-mote { opacity: 0.6; }
+.xfr-still .xfr-greeting.xfr-leaving { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .xfr-avenue,
+  .xfr-lamp-glow,
+  .xfr-mote,
+  .xfr-greeting {
+    animation: none;
+  }
+
+  .xfr-avenue { opacity: 1; transform: none; }
+  .xfr-greeting.xfr-leaving { transition: none; }
+}

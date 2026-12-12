@@ -1,0 +1,288 @@
+/* Republic Day · D · We, the People. Everything is pointer-events:none except the greeting's close button.
+   Festival colours: saffron #FF9933, white, India green #138808 (as ink only), nib gold #D9A93A / #F3D27A. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap");
+
+.rd-d-script {
+  font-family: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The pen stroke: drawn once */
+.rd-d-ink,
+.rd-d-under {
+  animation: rd-d-draw 1.2s cubic-bezier(0.45, 0, 0.3, 1) var(--ink-delay, 0.5s) both;
+  stroke-dasharray: 1;
+}
+
+.rd-d-under { stroke: rgba(0, 0, 0, 0.16); }
+
+.rd-d-nib {
+  animation: rd-d-fade 0.5s ease-out calc(var(--ink-delay, 0.5s) + 1.05s) both;
+}
+
+@keyframes rd-d-draw { from { stroke-dashoffset: 1; } }
+@keyframes rd-d-fade { from { opacity: 0; } }
+
+/* ── Public: hero ──────────────────────────────────────────────────────── */
+.rd-d-hero {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+/* Lamp-black behind the words, so white lettering reads on any of the hero photos */
+.rd-d-wash {
+  background:
+    radial-gradient(72% 52% at 74% 16%, rgba(22, 16, 8, 0.78), rgba(22, 16, 8, 0) 74%),
+    linear-gradient(180deg, rgba(22, 16, 8, 0.3), rgba(22, 16, 8, 0) 50%);
+  inset: 0;
+  position: absolute;
+}
+
+.rd-d-page {
+  --ink-delay: 1.8s;
+  align-items: flex-start;
+  color: #fff;
+  /* Shown from 1400px up: below that the hero is too narrow to keep the words off the people in the photos */
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  right: 48px;
+  top: 100px;
+}
+
+.rd-d-over {
+  animation: rd-d-fade 0.6s ease-out 0.2s both;
+  color: #f3d27a;
+  font: 600 10px/1 Roboto, system-ui, sans-serif;
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+  padding-left: 3px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  text-transform: uppercase;
+}
+
+.rd-d-page .rd-d-script {
+  animation: rd-d-write 0.5s cubic-bezier(0.5, 0, 0.4, 1) 0.3s both;
+  display: block;
+  font-size: clamp(34px, 2.9vw, 46px);
+  line-height: 1.08;
+  padding: 0.04em 0.16em 0 0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.rd-d-page .rd-d-l2 { animation-delay: 0.8s; animation-duration: 1s; }
+
+@media (min-width: 1400px) {
+  .rd-d-page { display: flex; }
+}
+
+@keyframes rd-d-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.rd-d-flourish {
+  display: block;
+  height: auto;
+  min-width: 100%;
+  overflow: visible;
+  /* 0 + min-width: the SVG takes the words' width instead of pushing the column to its 300px default */
+  width: 0;
+}
+
+/* Wider than the words, so the nib comes to rest just past the last letter instead of on it */
+.rd-d-page .rd-d-flourish { margin-top: -2px; min-width: 120%; }
+.rd-d-page .rd-d-under { stroke: rgba(0, 0, 0, 0.3); }
+.rd-d-page .rd-d-nib { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); }
+
+/* ── Public: ruled margin ──────────────────────────────────────────────── */
+.rd-d-rule {
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+}
+
+.rd-d-rule-v {
+  background:
+    linear-gradient(180deg, rgba(217, 169, 58, 0) 0, #d9a93a 8%, #d9a93a 92%, rgba(217, 169, 58, 0) 100%) left / 1px 100% no-repeat,
+    linear-gradient(180deg, rgba(243, 210, 122, 0) 0, #f3d27a 10%, #f3d27a 26%, #ff9933 36%, #ff9933 43%, #fff 49%, #fff 51%, #138808 57%, #138808 64%, #f3d27a 74%, #f3d27a 90%, rgba(243, 210, 122, 0) 100%) right / 2px 100% no-repeat;
+  bottom: 0;
+  display: none;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.45));
+  right: calc(var(--panel-edge) + 3px);
+  top: 0;
+  width: 7px;
+}
+
+.rd-d-rule-h {
+  background:
+    linear-gradient(90deg, rgba(217, 169, 58, 0) 0, #d9a93a 8%, #d9a93a 92%, rgba(217, 169, 58, 0) 100%) bottom / 100% 1px no-repeat,
+    linear-gradient(90deg, rgba(217, 169, 58, 0) 0, #d9a93a 10%, #d9a93a 24%, #ff9933 34%, #ff9933 42%, #d8dde3 48%, #d8dde3 52%, #138808 58%, #138808 66%, #d9a93a 76%, #d9a93a 90%, rgba(217, 169, 58, 0) 100%) top / 100% 2px no-repeat;
+  height: 6px;
+  left: 0;
+  right: 0;
+  top: 8px;
+}
+
+@media (min-width: 900px) {
+  .rd-d-rule-v { display: block; }
+  .rd-d-rule-h { display: none; }
+}
+
+/* ── Header: nib ───────────────────────────────────────────────────────── */
+.rd-d-hang {
+  --ink-delay: 0.15s;
+  display: inline-flex;
+  margin-right: 8px;
+  pointer-events: none;
+}
+
+/* The nib is there from first paint; only its short stroke draws in, and quickly */
+.rd-d-hang .rd-d-nib { animation: none; }
+
+.rd-d-hang .rd-d-ink,
+.rd-d-hang .rd-d-under,
+.rd-d-edge .rd-d-ink,
+.rd-d-edge .rd-d-under { animation-duration: 0.5s; }
+
+.rd-d-hnib {
+  display: block;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.22));
+  overflow: visible;
+}
+
+/* ── Header: ruled line with one stroke of ink ─────────────────────────── */
+.rd-d-edge {
+  background: linear-gradient(90deg, rgba(201, 162, 75, 0), rgba(201, 162, 75, 0.7) 18%, rgba(201, 162, 75, 0.7) calc(50% - 150px), rgba(201, 162, 75, 0) calc(50% - 142px), rgba(201, 162, 75, 0) calc(50% + 142px), rgba(201, 162, 75, 0.7) calc(50% + 150px), rgba(201, 162, 75, 0.7) 82%, rgba(201, 162, 75, 0)) 0 6px / 100% 1px no-repeat;
+  --ink-delay: 0.15s;
+  height: 100%;
+  position: relative;
+  width: 100%;
+}
+
+.rd-d-edge-ink {
+  display: block;
+  left: 50%;
+  margin-left: -140px;
+  overflow: visible;
+  position: absolute;
+  top: 0;
+}
+
+[data-theme="dark"] .rd-d-edge .rd-d-under,
+[data-theme="dark"] .rd-d-hang .rd-d-under,
+[data-theme="dark"] .rd-d-greeting .rd-d-under { stroke: rgba(0, 0, 0, 0); }
+
+/* ── Greeting ──────────────────────────────────────────────────────────── */
+.rd-d-greeting {
+  align-items: center;
+  animation: rd-d-in 0.45s ease-out both;
+  background: color-mix(in srgb, #d9a93a 5%, var(--bg-surface));
+  border: 1px solid color-mix(in srgb, #c9a24b 34%, var(--border-main));
+  border-radius: 12px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  display: flex;
+  gap: 12px;
+  padding: 10px 56px 10px 14px;
+  position: relative;
+}
+
+.rd-d-g-nib {
+  align-items: center;
+  background: color-mix(in srgb, #d9a93a 16%, var(--bg-surface));
+  border: 1px solid color-mix(in srgb, #c9a24b 50%, transparent);
+  border-radius: 50%;
+  display: inline-flex;
+  flex: none;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.rd-d-g-nib svg { height: 26px; transform: rotate(38deg); width: 16px; }
+
+.rd-d-g-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.rd-d-g-text b { font-size: 15px; font-weight: 700; }
+
+.rd-d-g-script {
+  --ink-delay: 0.3s;
+  color: color-mix(in srgb, var(--text-primary) 72%, transparent);
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  font-size: 22px;
+  line-height: 1.1;
+  padding: 0 6px;
+}
+
+.rd-d-g-script .rd-d-flourish { margin-top: -1px; }
+
+.rd-d-g-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+}
+
+.rd-d-g-close:hover {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+
+.rd-d-g-close:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 2px;
+}
+
+.rd-d-leaving { opacity: 0; transition: opacity 0.2s ease-out; }
+
+@keyframes rd-d-in { from { opacity: 0; transform: translateY(-6px); } }
+
+@media (max-width: 900px) {
+  .rd-d-g-script { display: none; }
+}
+
+@media (max-width: 640px) {
+  .rd-d-greeting { align-items: flex-start; gap: 10px; padding: 12px 46px 10px 12px; }
+  .rd-d-g-nib { height: 32px; width: 32px; }
+  .rd-d-g-text { font-size: 13px; line-height: 1.45; }
+  .rd-d-g-text b { font-size: 14px; }
+  .rd-d-g-close { right: 4px; top: 4px; transform: none; }
+}
+
+/* ── Reduced motion: everything is already written ─────────────────────── */
+.rd-d-still,
+.rd-d-still * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="rd-d-"],
+  [class*=" rd-d-"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,232 @@
+/* Password screen. Colours are the app's _themes.scss tokens (light :root, dark [data-theme="dark"]). */
+:root {
+  color-scheme: light dark;
+  --bg-canvas: #f7f8fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2f3f7;
+  --border-strong: #dee2ea;
+  --text-primary: #24272c;
+  --text-secondary: #24272cb3;
+  --primary-main: #12b0ee;
+  --primary-soft: #edfaff;
+  --primary-on: #0f172a;
+  --error-main: #d32f2f;
+  --focus: #0e8ec1;
+  --shadow: 0 1px 2px #24272c0f, 0 12px 32px -12px #24272c2e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-subtle: #243044;
+    --border-strong: #475569;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --primary-soft: #12b0ee1f;
+    --error-main: #fdb0b0;
+    --focus: #32c5ff;
+    --shadow: 0 1px 2px #0000004d, 0 16px 40px -16px #000000a6;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body.es-lock {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(60rem 30rem at 50% -10%, var(--primary-soft), transparent 70%),
+    var(--bg-canvas);
+  color: var(--text-primary);
+  font: 400 16px/1.5 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lock {
+  width: 100%;
+  max-width: 400px;
+}
+
+.lock[hidden],
+.lock-card[hidden],
+.lock-unsupported[hidden] {
+  display: none;
+}
+
+.lock-card,
+.lock-unsupported {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 32px 28px 28px;
+}
+
+.lock-logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+}
+
+.lock h1 {
+  margin: 0 0 6px;
+  font: 600 24px/1.2 "Space Grotesk", Roboto, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.lock-intro {
+  margin: 0 0 24px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.lock label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lock-field {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lock-field:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 30%, transparent);
+}
+
+.lock-field:has([aria-invalid="true"]) {
+  border-color: var(--error-main);
+}
+
+.lock-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px 0 0 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+.lock-reveal {
+  min-width: 64px;
+  border: 0;
+  border-left: 1px solid var(--border-strong);
+  border-radius: 0 10px 10px 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lock-reveal:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.lock-reveal:focus-visible,
+.lock-submit:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.lock-msg {
+  min-height: 22px;
+  margin: 8px 0 4px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.lock-msg.is-error {
+  color: var(--error-main);
+}
+
+.lock .lock-remember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.lock-remember input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary-main);
+  cursor: pointer;
+}
+
+.lock-remember input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.lock-submit {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary-main);
+  color: var(--primary-on);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.lock-submit:hover {
+  filter: brightness(1.06);
+}
+
+.lock-submit:active {
+  transform: translateY(1px);
+}
+
+.lock-submit:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.lock-note {
+  margin: 16px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

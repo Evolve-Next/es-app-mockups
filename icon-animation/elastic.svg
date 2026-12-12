@@ -1,0 +1,73 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Elastic character, 3.2s loop. 0-6% the check crouches and the ring squashes with it; 6-15% the check
+    springs up, stretched, and high-fives the ring's upper lip through the gap. The tip stops ~10 units short
+    (never touching), so contact is sold by timing: at 15% the ring recoils and three ticks shoot out.
+    15-26% it drops back and lands with a squash; 26-46% both settle with damped nods; 46-100% rest.
+    Without CSS (or with reduced motion) the presentation attributes alone render the static icon.svg.
+  -->
+  <style>
+    .ese-wob, .ese-ring, .ese-chk, .ese-tick {
+      animation: 3.2s infinite both;
+    }
+    .ese-wob { transform-origin: 256px 256px; animation-name: ese-wob; }
+    .ese-ring { transform-origin: 0 512px; animation-name: ese-squash; }
+    .ese-chk { transform-origin: 227px 372px; animation-name: ese-hop; }
+    .ese-tick { animation-name: ese-pop; }
+
+    @keyframes ese-hop {
+      0%, 46%, 100% { transform: translateY(0) rotate(0) scale(1, 1); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+      6% { transform: translateY(6px) rotate(-3deg) scale(1.1, .82); animation-timing-function: cubic-bezier(.3, .55, .65, .85); }
+      15% { transform: translateY(-45px) rotate(6deg) scale(.94, 1.1); animation-timing-function: cubic-bezier(.45, .05, .85, .55); }
+      26% { transform: translateY(5px) rotate(0) scale(1.13, .8); animation-timing-function: cubic-bezier(.3, .5, .4, 1); }
+      31% { transform: translateY(-16px) rotate(-6deg) scale(.95, 1.06); animation-timing-function: ease-in-out; }
+      36% { transform: translateY(0) rotate(3deg) scale(1.03, .97); animation-timing-function: ease-in-out; }
+      41% { transform: translateY(0) rotate(-1.2deg) scale(.99, 1.01); animation-timing-function: ease-in-out; }
+    }
+
+    @keyframes ese-squash {
+      0%, 13%, 24%, 38%, 100% { transform: translateX(0) scale(1, 1); animation-timing-function: ease-in-out; }
+      6% { transform: translateX(0) scale(1.03, .94); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+      27% { transform: translateX(2px) scale(1, .95); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+      32% { transform: translateX(0) scale(1.01, 1); animation-timing-function: ease-in-out; }
+    }
+
+    @keyframes ese-wob {
+      0%, 15%, 46%, 100% { transform: rotate(0); animation-timing-function: cubic-bezier(.15, .9, .3, 1); }
+      18% { transform: rotate(-7deg); animation-timing-function: ease-in-out; }
+      24% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
+      30% { transform: rotate(-1.8deg); animation-timing-function: ease-in-out; }
+      36% { transform: rotate(.8deg); animation-timing-function: ease-in-out; }
+      41% { transform: rotate(-.3deg); animation-timing-function: ease-in-out; }
+    }
+
+    @keyframes ese-pop {
+      0%, 14.9% { opacity: 0; stroke-dashoffset: 40; transform: translate(0, 0); }
+      15% { opacity: 1; stroke-dashoffset: 40; transform: translate(0, 0); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+      17%, 19.5% { opacity: 1; stroke-dashoffset: 0; transform: translate(0, 0); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+      24%, 100% { opacity: 0; stroke-dashoffset: -40; transform: translate(var(--dx), var(--dy)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ese-wob, .ese-ring, .ese-chk, .ese-tick { animation: none; }
+    }
+  </style>
+
+  <g class="ese-wob">
+    <path class="ese-ring" fill-rule="evenodd" clip-rule="evenodd"
+      d="M256 68.9231C152.68 68.9231 68.9231 152.68 68.9231 256C68.9231 359.32 152.68 443.077 256 443.077C300.584 443.077 341.442 427.524 373.58 401.518C388.375 389.546 410.074 391.834 422.047 406.63C434.019 421.425 431.731 443.125 416.935 455.097C372.976 490.669 316.932 512 256 512C114.615 512 0 397.385 0 256C0 114.615 114.615 0 256 0C316.932 0 372.976 21.3311 416.935 56.903C431.731 68.8754 434.019 90.5749 422.047 105.37C410.074 120.166 388.375 122.454 373.58 110.482C341.442 84.4757 300.584 68.9231 256 68.9231Z"
+      fill="#12B0EE" />
+  </g>
+
+  <g class="ese-ticks" stroke="#12B0EE" stroke-width="20" stroke-linecap="round" stroke-dasharray="40 90">
+    <path class="ese-tick" style="--dx:5px;--dy:-6px" opacity="0" d="M446 72L472 42" />
+    <path class="ese-tick" style="--dx:6px;--dy:0px" opacity="0" d="M458 111L494 111" />
+    <path class="ese-tick" style="--dx:5px;--dy:6px" opacity="0" d="M446 150L472 180" />
+  </g>
+
+  <g class="ese-chk">
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z"
+      fill="#12B0EE" />
+  </g>
+</svg>

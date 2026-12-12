@@ -1,0 +1,38 @@
+[
+  {
+    "id": "a",
+    "title": "Fly-past",
+    "summary": "Three jets cross the hero once, drawing saffron, white and green smoke that settles into a still trail; braided smoke strands follow the seam and the header, and a calm surface greeting carries a small fly-past mark.",
+    "model": "Claude Opus 5.5"
+  },
+  {
+    "id": "b",
+    "title": "Quiet tricolour currents",
+    "summary": "Abstract saffron, white and green ribbons bring motionless dignity to the hero and header, with a respectful greeting.",
+    "model": "GPT 6 Luna"
+  },
+  {
+    "id": "c",
+    "title": "Marigold Garland",
+    "summary": "Handcrafted marigold and mango-leaf toran along the seam with a warm golden dawn wash on login; swinging marigold ornament, silk-thread header toran and marigold-brass greeting banner in the app.",
+    "model": "Gemini 4 Hydrogen"
+  },
+  {
+    "id": "d",
+    "title": "We, the People",
+    "summary": "The Constitution was written by hand, so the decoration is handwriting: the Preamble's opening words appear on the hero, a gold nib rests at the end of one pen stroke that runs saffron to white to green, and fine ruled lines mark the seam and header. No flag, emblem or chakra.",
+    "model": "Claude Fable 5.2"
+  },
+  {
+    "id": "e",
+    "title": "Kolam at dawn",
+    "summary": "A kolam drawn at dawn: a lattice of looping rings, saffron and green on a checkerboard around white dots, grows from the hero's corner once. The same ring-around-a-dot motif borders the seam and the header, and a calm greeting carries an eight-petal rangoli. No flag, emblem or chakra.",
+    "model": "Claude Sonnet 5.5"
+  },
+  {
+    "id": "f",
+    "title": "The lit avenue",
+    "summary": "India Gate at dusk lit in saffron, white and green light, a Rajpath lamp in the header, a quiet light line under it, and a respectful greeting.",
+    "model": "OpenCode Big Pickle"
+  }
+]

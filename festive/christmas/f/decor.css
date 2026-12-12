@@ -1,0 +1,376 @@
+/* Christmas · F · The lit window. One warm illustrated scene instead of scattered ornaments.
+   Festival colours: pine #14261D / #1B3B2B, brass #C9A227 / #F0D08A, ember #FFB45F,
+   cocoa #4A2A17, cream #F7EFDF. Every overlay is pointer-events:none; only the greeting's
+   close button is interactive. All motion is transform/opacity and stops under reduced motion. */
+
+/* ── Public · hero scene ────────────────────────────────────────────────── */
+
+.xf-scene {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Warm dusk wash on the photograph, heaviest at the window side */
+.xf-wash {
+  background:
+    radial-gradient(58% 74% at 82% 40%, rgba(255, 176, 94, 0.24), rgba(255, 176, 94, 0) 72%),
+    linear-gradient(180deg, rgba(18, 10, 6, 0.34) 0%, rgba(18, 10, 6, 0.1) 42%, rgba(18, 10, 6, 0) 66%);
+  inset: 0;
+  position: absolute;
+}
+
+/* The spill of the room's light, painted behind the window */
+.xf-bloom {
+  background: radial-gradient(closest-side, rgba(255, 196, 122, 0.24), rgba(255, 160, 84, 0.07) 55%, rgba(255, 160, 84, 0) 78%);
+  height: 34%;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 26%;
+}
+
+/* ── The window ─────────────────────────────────────────────────────────── */
+
+.xf-frame {
+  animation: xf-in 0.9s ease-out both;
+  aspect-ratio: 320 / 512;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.3));
+  height: clamp(132px, 23vh, 212px);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.35) 100%);
+  opacity: 0.8;
+  pointer-events: none;
+  position: absolute;
+  right: clamp(14px, 2%, 26px);
+  top: clamp(18px, 3vh, 28px);
+}
+
+.xf-frame svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+/* Candle flame and cocoa steam: the only moving parts of the scene */
+.xf-flame,
+.xf-flame-core {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.xf-flame {
+  animation: xf-flicker 2.6s ease-in-out infinite alternate;
+}
+
+.xf-flame-core {
+  animation: xf-flicker 1.7s ease-in-out -0.6s infinite alternate;
+}
+
+.xf-steam {
+  animation: xf-steam 4.4s ease-in-out infinite;
+}
+
+.xf-steam2 {
+  animation-delay: -2.1s;
+  animation-duration: 5.2s;
+}
+
+.xf-g-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: xf-flicker 2.9s ease-in-out infinite alternate;
+}
+
+/* ── Seam light and the mobile condensation ────────────────────────────── */
+
+.xf-seam {
+  background: linear-gradient(90deg, rgba(255, 180, 100, 0), rgba(255, 180, 100, 0.24));
+  bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  right: var(--panel-edge, 475px);
+  top: 0;
+  width: 18px;
+}
+
+.xf-seam::after {
+  background: linear-gradient(180deg, rgba(255, 196, 128, 0), rgba(255, 196, 128, 0.55) 42%, rgba(255, 196, 128, 0));
+  bottom: 0;
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1px;
+}
+
+@media (max-width: 899.98px) {
+  .xf-seam { display: none; }
+}
+
+/* Below 900px the photo is not shown, so the scene condenses into a sill strip above the form */
+.xf-band {
+  background:
+    linear-gradient(180deg, rgba(20, 38, 29, 0.97), rgba(11, 24, 18, 0.92)),
+    radial-gradient(40% 220% at 86% 100%, rgba(255, 180, 100, 0.38), transparent 70%);
+  height: 28px;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 6;
+}
+
+.xf-band::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.4));
+  bottom: 0;
+  content: "";
+  height: 2px;
+  left: 0;
+  opacity: 0.55;
+  position: absolute;
+  right: 0;
+}
+
+.xf-band-window {
+  bottom: 2px;
+  height: 22px;
+  position: absolute;
+  right: 18px;
+  width: 18px;
+}
+
+.xf-band-window svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+/* ── Header · dried orange, star anise and fir ─────────────────────────── */
+
+.xf-hang {
+  display: block;
+  height: 46px;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  width: 26px;
+  animation: xf-sway 5.2s ease-in-out -1.4s infinite alternate;
+}
+
+.xf-hang svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+[data-theme="dark"] .xf-hang,
+[data-theme="dark"] .xf-garland {
+  filter: brightness(1.45) saturate(1.15) drop-shadow(0 0 4px rgba(255, 210, 140, 0.28));
+}
+
+/* ── Header · soft evergreen garland (drawn from the header's width) ───── */
+
+.xf-garland {
+  height: 26px;
+  pointer-events: none;
+  width: 100%;
+}
+
+.xf-garland svg {
+  display: block;
+  height: 26px;
+  overflow: visible;
+  width: 100%;
+}
+
+/* ── Greeting (dashboards) ──────────────────────────────────────────────── */
+
+.xf-greeting {
+  align-items: center;
+  animation: xf-greet 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #ffb45f 8%, transparent), transparent 58%),
+    var(--bg-surface);
+  border: 1px solid color-mix(in srgb, #c9a227 34%, var(--border-main));
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 8px 10px 8px 14px;
+  pointer-events: none;
+  position: relative;
+}
+
+.xf-greeting::before {
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.75), rgba(255, 180, 100, 0.5), transparent);
+  border-radius: 2px;
+  content: "";
+  height: 2px;
+  left: 18px;
+  position: absolute;
+  right: 18px;
+  top: -1px;
+}
+
+.xf-g-icon {
+  display: block;
+  flex: none;
+  height: 36px;
+  width: 29px;
+}
+
+.xf-g-icon svg {
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(255, 180, 100, 0.38));
+  height: 100%;
+  width: 100%;
+}
+
+.xf-g-text {
+  color: var(--text-primary-main);
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 0;
+  min-width: 0;
+}
+
+.xf-g-text b {
+  color: var(--text-primary);
+  display: inline;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.25;
+  margin-right: 6px;
+}
+
+.xf-g-close {
+  align-items: center;
+  align-self: center;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 44px;
+  justify-content: center;
+  margin: -2px -4px -2px 0;
+  padding: 0;
+  pointer-events: auto;
+  width: 44px;
+}
+
+.xf-g-close:hover {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+
+.xf-g-close:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 2px;
+}
+
+.xf-greeting.xf-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+[data-theme="dark"] .xf-greeting {
+  background:
+    linear-gradient(180deg, rgba(255, 180, 100, 0.09), transparent 58%),
+    var(--bg-surface);
+  border-color: color-mix(in srgb, #e3c06a 30%, var(--border-main));
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+
+@keyframes xf-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 0.8; transform: none; }
+}
+
+@keyframes xf-flicker {
+  0% { transform: scale(1) rotate(0deg); }
+  55% { transform: scale(0.96, 1.05) rotate(-1.2deg); }
+  100% { transform: scale(1.03, 0.97) rotate(0.8deg); }
+}
+
+@keyframes xf-steam {
+  0% { opacity: 0; transform: translateY(2px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-7px); }
+}
+
+@keyframes xf-sway {
+  from { transform: rotate(-2.6deg); }
+  to { transform: rotate(2.6deg); }
+}
+
+@keyframes xf-greet {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 640px) {
+  .xf-greeting { gap: 12px; }
+}
+
+.xf-frame.xf-still,
+.xf-still .xf-frame,
+.xf-frame.xf-still *,
+.xf-hang.xf-still,
+.xf-still .xf-flame,
+.xf-still .xf-flame-core,
+.xf-still .xf-g-flame,
+.xf-still .xf-steam,
+.xf-greeting.xf-still,
+.xf-greeting.xf-still * {
+  animation: none;
+}
+
+.xf-frame.xf-still,
+.xf-still .xf-frame {
+  transform: none;
+}
+
+.xf-greeting.xf-still,
+.xf-still .xf-greeting {
+  opacity: 1;
+  transform: none;
+}
+
+.xf-still .xf-steam {
+  opacity: 0.4;
+  transform: none;
+}
+
+.xf-still .xf-greeting.xf-leaving {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-frame,
+  .xf-hang,
+  .xf-flame,
+  .xf-flame-core,
+  .xf-g-flame,
+  .xf-steam,
+  .xf-greeting {
+    animation: none;
+  }
+
+  .xf-steam { opacity: 0.4; }
+  .xf-greeting.xf-leaving { transition: none; }
+}
