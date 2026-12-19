@@ -1,0 +1,90 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    "Message in orbit", 3.6s loop.
+      0-6%    the check winds up and collapses into its vertex, becoming a brand-blue ball (the message)
+      6-33%   the ball is flung out and laps the inside of the ring ~1.4 times clockwise, light-tint comet trail behind;
+              the ring leans back against it (counter-rotates to -10deg)
+      33-42%  it swoops out into the ring's gap, hairpins, and dives back down the check's long-arm line
+      42-58%  arrival: the ball lands on the vertex and the check bursts out of it with overshoot; the
+              ring gets kicked forward and settles with damped wobbles; the trail is reeled in
+      58-100% rest on the exact icon.svg
+    Ball and trails ride one SMIL motion path (animateMotion + dashoffset, same keyTimes/keySplines);
+    their visibility and all transforms are CSS. Every moving layer has opacity="0" as a presentation
+    attribute, so without CSS, or under prefers-reduced-motion (CSS animations off), only the two
+    #12B0EE paths of icon.svg render; SMIL keeps running there but only moves invisible layers.
+  -->
+  <style>
+    .eso-a { animation: 3.6s infinite both; transform-box: view-box; }
+    .eso-ring { transform-origin: 256px 256px; animation-name: eso-ring; }
+    .eso-check { transform-origin: 227.2px 339.7px; animation-name: eso-check; }
+    .eso-ball { transform-box: fill-box; transform-origin: center; animation-name: eso-ball; }
+    .eso-trail { animation-name: eso-trail; animation-timing-function: linear; }
+
+    @keyframes eso-check {
+      0%, 55%, 100% { transform: scale(1); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+      2% { transform: scale(1.06); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+      6%, 42% { transform: scale(0); }
+      42.01% { transform: scale(.2); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+      47% { transform: scale(1.12); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+      51% { transform: scale(.96); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+    }
+    @keyframes eso-ball {
+      0%, 1.9% { opacity: 0; transform: scale(0); }
+      2% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .7, .3, 1.3); }
+      6%, 42% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
+      44.9% { opacity: 1; }
+      45%, 100% { opacity: 0; transform: scale(0); }
+    }
+    @keyframes eso-trail {
+      0%, 6%, 49%, 100% { opacity: 0; }
+      8%, 43% { opacity: 1; }
+    }
+    @keyframes eso-ring {
+      0%, 6%, 58%, 100% { transform: rotate(0); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+      32% { transform: rotate(-10deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+      42% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+      46% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+      50% { transform: rotate(-2.5deg); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+      54% { transform: rotate(1deg); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .eso-a { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <!-- lap: out of the vertex, 500deg clockwise at r140, hairpin in the gap, down the long-arm line -->
+    <path id="eso-orbit" pathLength="1000"
+      d="M227.2 339.7C197.2 384.7 157.3 365 134.8 326A140 140 0 1 1 363.2 346A140 140 0 1 1 303.9 124.4C407.2 162.1 406.4 165.3 370.5 200.2L227.2 339.7" />
+  </defs>
+
+  <path class="eso-a eso-ring" fill-rule="evenodd" clip-rule="evenodd"
+    d="M256 68.9231C152.68 68.9231 68.9231 152.68 68.9231 256C68.9231 359.32 152.68 443.077 256 443.077C300.584 443.077 341.442 427.524 373.58 401.518C388.375 389.546 410.074 391.834 422.047 406.63C434.019 421.425 431.731 443.125 416.935 455.097C372.976 490.669 316.932 512 256 512C114.615 512 0 397.385 0 256C0 114.615 114.615 0 256 0C316.932 0 372.976 21.3311 416.935 56.903C431.731 68.8754 434.019 90.5749 422.047 105.37C410.074 120.166 388.375 122.454 373.58 110.482C341.442 84.4757 300.584 68.9231 256 68.9231Z"
+    fill="#12B0EE" />
+
+  <!-- comet trail: two dashes whose heads track the ball (offset = length - progress) -->
+  <use class="eso-a eso-trail" href="#eso-orbit" stroke="#9EE0F9" stroke-width="22" stroke-linecap="round" stroke-dasharray="190 2000" opacity="0">
+    <animate attributeName="stroke-dashoffset" dur="3.6s" repeatCount="indefinite" calcMode="spline"
+      keyTimes="0;.06;.33;.42;.48;1" values="190;190;-608;-810;-1000;-1000"
+      keySplines="0 0 1 1;.55 0 .75 .85;.35 .25 .9 .8;.3 0 .6 1;0 0 1 1" />
+  </use>
+  <use class="eso-a eso-trail" href="#eso-orbit" stroke="#5FCCF5" stroke-width="40" stroke-linecap="round" stroke-dasharray="75 2000" opacity="0">
+    <animate attributeName="stroke-dashoffset" dur="3.6s" repeatCount="indefinite" calcMode="spline"
+      keyTimes="0;.06;.33;.42;.48;1" values="75;75;-723;-925;-1000;-1000"
+      keySplines="0 0 1 1;.55 0 .75 .85;.35 .25 .9 .8;.3 0 .6 1;0 0 1 1" />
+  </use>
+
+  <path class="eso-a eso-check" fill-rule="evenodd" clip-rule="evenodd"
+    d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z"
+    fill="#12B0EE" />
+
+  <!-- the message -->
+  <g>
+    <animateMotion dur="3.6s" repeatCount="indefinite" calcMode="spline"
+      keyTimes="0;.06;.33;.42;1" keyPoints="0;0;.798;1;1"
+      keySplines="0 0 1 1;.55 0 .75 .85;.35 .25 .9 .8;0 0 1 1">
+      <mpath href="#eso-orbit" />
+    </animateMotion>
+    <circle class="eso-a eso-ball" r="30" fill="#12B0EE" opacity="0" />
+  </g>
+</svg>

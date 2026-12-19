@@ -1,0 +1,340 @@
+/* New Year · E · Light painting. Everything is pointer-events:none except the greeting's close button.
+   Festival colours: midnight #060B1F, gold #F2C46B, champagne #FFF1C9, white-hot #FFF8E1, brand blue #3F94FF (one streak).
+   Only transform, opacity and stroke-dashoffset animate, and each only for a few seconds. */
+
+:root[data-motion="reduce"] [class*="ny-e-"],
+:root[data-motion="reduce"] [class*="ny-e-"] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="ny-e-"],
+  [class*="ny-e-"] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes ny-e-trace {
+  from { stroke-dashoffset: 1.03; }
+}
+
+/* ── Public: hero ──────────────────────────────────────────────────────── */
+.ny-e-hero {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.ny-e-wash {
+  background:
+    radial-gradient(60% 46% at 50% 36%, rgba(38, 62, 140, 0.34), rgba(38, 62, 140, 0) 72%),
+    linear-gradient(180deg, rgba(4, 7, 24, 0.8) 0%, rgba(4, 7, 24, 0.6) 50%, rgba(4, 7, 24, 0.42) 100%);
+  inset: 0;
+  position: absolute;
+}
+
+.ny-e-signbox {
+  left: 3.5%;
+  position: absolute;
+  top: 11%;
+  width: clamp(150px, 22%, 270px);
+}
+
+/* Below ~1100px the photo's faces fill the narrow hero: no clear sky, so no numerals */
+@media (max-width: 1099.98px) {
+  .ny-e-signbox { display: none; }
+}
+
+.ny-e-sign-svg {
+  display: block;
+  height: auto;
+  overflow: visible;
+  width: 100%;
+}
+
+.ny-e-st {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ny-e-halo { filter: var(--fb); opacity: 0.32; stroke: #F2C46B; stroke-width: 16; }
+.ny-e-glow { filter: var(--fs); opacity: 0.85; stroke: #F6D58B; stroke-width: 6; }
+.ny-e-core { stroke: #FFF8E1; stroke-width: 2.4; }
+
+/* Once written, the light only breathes */
+.ny-e-lit .ny-e-halo { animation: ny-e-breathe 6s ease-in-out infinite; }
+
+@keyframes ny-e-breathe {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.4; }
+}
+
+.ny-e-sparks {
+  height: auto;
+  inset: -70px -50px;
+  pointer-events: none;
+  position: absolute;
+  width: auto;
+}
+
+.ny-e-head {
+  background: radial-gradient(circle, #fff 0 28%, rgba(255, 224, 150, 0.9) 46%, rgba(255, 200, 100, 0) 72%);
+  border-radius: 50%;
+  box-shadow: 0 0 16px 7px rgba(255, 196, 96, 0.5);
+  height: 11px;
+  left: 0;
+  margin: -5px 0 0 -5px;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  width: 11px;
+}
+
+/* ── Hero: long-exposure streaks ───────────────────────────────────────── */
+.ny-e-streak-wrap {
+  filter: drop-shadow(0 0 5px rgba(242, 196, 107, 0.55));
+  inset: 0;
+  position: absolute;
+}
+
+.ny-e-streaks { display: block; height: 100%; width: 100%; }
+
+.ny-e-sk {
+  animation: ny-e-trace 3.4s cubic-bezier(0.3, 0.1, 0.2, 1) both;
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ny-e-sk-blue { animation-delay: 7.2s; opacity: 0.75; stroke: #3F94FF; stroke-width: 1.6; }
+.ny-e-sk-gold { animation-delay: 7.6s; opacity: 0.8; stroke: #F2C46B; stroke-width: 2.2; }
+.ny-e-sk-champ { animation-delay: 8s; opacity: 0.6; stroke: #FFF1C9; stroke-width: 1; }
+
+/* ── Light-painted cord: the seam (≥900px), the form's top edge (<900px) and the header edge ─── */
+.ny-e-seam {
+  bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  right: calc(var(--panel-edge, 475px) - 14px);
+  top: 0;
+  width: 28px;
+  z-index: 6;
+}
+
+@media (max-width: 899.98px) {
+  .ny-e-seam { display: none; }
+}
+
+.ny-e-strip {
+  height: 16px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 6;
+}
+
+.ny-e-hl { inset: 0; pointer-events: none; position: absolute; }
+
+.ny-e-seam svg,
+.ny-e-strip svg,
+.ny-e-hl svg { display: block; overflow: visible; }
+
+.ny-e-trail-glow,
+.ny-e-trail-core {
+  animation: ny-e-trace 4.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ny-e-trail-glow { stroke: #F2C46B; stroke-opacity: 0.22; stroke-width: 4; }
+.ny-e-trail-core { stroke: #D99A1E; stroke-width: 1.2; }
+
+.ny-e-hl .ny-e-trail-glow,
+.ny-e-hl .ny-e-trail-core { animation-delay: 0.8s; animation-duration: 3s; }
+
+:root[data-theme="dark"] .ny-e-trail-core { stroke: #FFD98A; }
+
+/* ── Header: sparkler ─────────────────────────────────────────────────── */
+.ny-e-hang {
+  align-items: center;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  pointer-events: none;
+  width: 40px;
+}
+
+.ny-e-spark { overflow: visible; }
+
+.ny-e-rays {
+  animation: ny-e-flick 1.9s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 2px -1px;
+}
+
+.ny-e-sglow {
+  animation: ny-e-glowpulse 1.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ny-e-flick {
+  0%, 100% { opacity: 1; transform: rotate(0deg) scale(1); }
+  35% { opacity: 0.85; transform: rotate(9deg) scale(0.9); }
+  70% { opacity: 1; transform: rotate(-7deg) scale(1.08); }
+}
+
+@keyframes ny-e-glowpulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.84); }
+}
+
+:root[data-theme="dark"] .ny-e-hang .ny-e-spark { filter: drop-shadow(0 0 6px rgba(242, 196, 107, 0.5)); }
+
+/* ── Greeting ─────────────────────────────────────────────────────────── */
+.ny-e-greeting {
+  align-items: center;
+  animation: ny-e-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  background:
+    radial-gradient(60% 140% at 90% 50%, rgba(38, 62, 140, 0.5), rgba(38, 62, 140, 0) 70%),
+    linear-gradient(110deg, #050919 0%, #0A1230 60%, #0E1A44 100%);
+  border: 1px solid rgba(242, 196, 107, 0.4);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  color: #fff;
+  display: flex;
+  gap: 14px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 56px 10px 16px;
+  position: relative;
+}
+
+@keyframes ny-e-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.ny-e-greeting.ny-e-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ny-e-g-icon {
+  flex: none;
+  line-height: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.ny-e-g-icon svg { display: block; height: 34px; width: 34px; }
+
+.ny-e-g-text {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  padding-right: 190px;
+  position: relative;
+  text-wrap: pretty;
+  z-index: 1;
+}
+
+.ny-e-g-text b {
+  color: #fff;
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 20px;
+}
+
+.ny-e-count {
+  align-items: center;
+  background: rgba(242, 196, 107, 0.14);
+  border: 1px solid rgba(242, 196, 107, 0.45);
+  border-radius: 999px;
+  color: #FFE3A0;
+  display: inline-flex;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  gap: 6px;
+  line-height: 18px;
+  margin-left: 8px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.ny-e-g-year {
+  line-height: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 66px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 172px;
+  z-index: 0;
+}
+
+.ny-e-g-sign { display: block; height: auto; overflow: visible; width: 100%; }
+
+.ny-e-g-sign .ny-e-st {
+  animation: ny-e-trace var(--du) linear var(--dl) backwards;
+}
+
+.ny-e-g-sign .ny-e-halo { stroke-width: 12; }
+.ny-e-g-sign .ny-e-glow { stroke-width: 5; }
+.ny-e-g-sign .ny-e-core { stroke-width: 2.2; }
+
+.ny-e-g-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.82);
+  cursor: pointer;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  margin-top: -20px;
+  padding: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  width: 40px;
+  z-index: 2;
+}
+
+.ny-e-g-close:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.ny-e-g-close:focus-visible { outline: 2px solid #F2C46B; outline-offset: 1px; }
+
+@media (max-width: 719.98px) {
+  .ny-e-g-year { display: none; }
+  .ny-e-g-text { padding-right: 0; }
+  .ny-e-greeting { padding-right: 52px; }
+}
+
+@media (max-width: 479.98px) {
+  .ny-e-greeting { gap: 10px; padding: 10px 48px 10px 12px; }
+  .ny-e-g-icon svg { height: 30px; width: 30px; }
+  .ny-e-g-text { font-size: 13px; line-height: 19px; }
+  .ny-e-g-text b { font-size: 15px; }
+  .ny-e-count { margin: 4px 0 0; }
+}

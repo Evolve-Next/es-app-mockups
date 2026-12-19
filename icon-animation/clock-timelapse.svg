@@ -1,0 +1,87 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!--
+  EasySocial mark, "time-lapse" clock take. 4s loop, every animation 4s.
+  The check is the hands of a watch at 10:10: long arm = minute hand, short arm = hour hand,
+  pivot = the corner of the check (227.2,339.7). Ring = bezel.
+   0–37.5%   rest on the exact icon path.
+  37.5%      swap to the hand rig (identical silhouette, only the tiny inner fillet differs).
+  38–44%     wind-up: bezel turns back 12°, hands nudge anticlockwise, hub glides to the
+             dial centre and the minute hand retracts 46px so it fits the dial while it spins.
+  44–79%     time-lapse: hour hand 1 turn, minute hand 6 turns (stylised, not a literal 12:1).
+             Minute hand eases in 44–51%, cruises at a constant ≈1957°/s (≈32.6°/frame at
+             60fps, under the strobe threshold) 51–72%, eases out 72–79%; lagging tint ghosts
+             fan out behind it to sell the speed. The hour hand goes a lighter tint so the
+             hands never merge when they cross. No glow: it read as a grey disc on dark.
+  72–79%     hub glides home (73–79%), minute hand extends, lands 8° past 10:10.
+  79–87%     bezel clicks forward 3° and settles; hands spring back and lock at 10:10.
+  87.5–100%  swap back to the exact icon path and rest (≈50% of the loop at rest).
+  No CSS / reduced motion: rig stays hidden (opacity=0), static icon shows.
+-->
+<style>
+.ect-ring{transform-origin:256px 256px}
+.ect-ring,.ect-chk,.ect-rig,.ect-hub,.ect-m,.ect-ms,.ect-h,.ect-gh{animation:4s infinite}
+.ect-ring{animation-name:ect-ring}
+.ect-chk{animation-name:ect-chk}
+.ect-rig{animation-name:ect-rig}
+.ect-hub{animation-name:ect-hub}
+.ect-m{animation-name:ect-m}
+.ect-ms{animation-name:ect-ms}
+.ect-h{animation-name:ect-h,ect-ht}
+.ect-gh{animation-name:ect-gh}
+.ect-g1,.ect-g1 .ect-ms{animation-delay:-3.988s}
+.ect-g2,.ect-g2 .ect-ms{animation-delay:-3.976s}
+.ect-g3,.ect-g3 .ect-ms{animation-delay:-3.964s}
+@keyframes ect-chk{0%,37.5%,87.5%,100%{opacity:1}37.6%,87.4%{opacity:0}}
+@keyframes ect-rig{0%,37.5%,87.5%,100%{opacity:0}37.6%,87.4%{opacity:1}}
+@keyframes ect-ring{
+0%,38%{transform:rotate(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+44%,78.6%{transform:rotate(-12deg);animation-timing-function:cubic-bezier(.5,0,1,1)}
+80%{transform:rotate(3deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+86%,100%{transform:rotate(0)}}
+@keyframes ect-hub{
+0%,38%,73%{animation-timing-function:cubic-bezier(.45,0,.55,1)}
+0%,38%,79%,100%{transform:translate(0,0)}
+44%,73%{transform:translate(28.797px,-83.7px)}}
+@keyframes ect-ms{
+0%,38%,73%{animation-timing-function:cubic-bezier(.45,0,.55,1)}
+0%,38%,79%,100%{transform:translate(0,0)}
+44%,73%{transform:translate(-46px,0)}}
+@keyframes ect-m{
+0%,38%{transform:rotate(-44.226deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+44%{transform:rotate(-68.226deg);animation-timing-function:cubic-bezier(.333,0,.667,.333)}
+51%{transform:rotate(205.774deg);animation-timing-function:linear}
+72%{transform:rotate(1849.774deg);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
+79%{transform:rotate(2123.774deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+83%{transform:rotate(2114.274deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+87%,100%{transform:rotate(2115.774deg)}}
+@keyframes ect-h{
+0%,38%{transform:rotate(-135.706deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+44%{transform:rotate(-137.706deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+79%{transform:rotate(224.961deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+83%{transform:rotate(224.169deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+87%,100%{transform:rotate(224.294deg)}}
+@keyframes ect-ht{0%,40%,78%,100%{fill:#12B0EE}46%,73%{fill:#8AD7F7}}
+@keyframes ect-gh{0%,45%,75%,100%{opacity:0}49%,68%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ect-ring,.ect-chk,.ect-rig,.ect-hub,.ect-m,.ect-ms,.ect-h,.ect-gh{animation:none}}
+</style>
+<defs>
+<clipPath id="ect-cut" clipPathUnits="userSpaceOnUse"><rect y="-40" width="260" height="80"/></clipPath>
+<rect id="ect-mr" x="-90" y="-34.462" width="308.805" height="68.924" rx="29.53"/>
+</defs>
+<path class="ect-chk" fill-rule="evenodd" clip-rule="evenodd" d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z" fill="#12B0EE"/>
+<g class="ect-rig" opacity="0" transform="translate(227.203 339.7)">
+<g class="ect-hub">
+<g class="ect-gh" opacity="0" fill="#7FD3F6">
+<g class="ect-m ect-g3" clip-path="url(#ect-cut)" opacity=".3"><use class="ect-ms" href="#ect-mr"/></g>
+<g class="ect-m ect-g2" clip-path="url(#ect-cut)" opacity=".5"><use class="ect-ms" href="#ect-mr"/></g>
+<g class="ect-m ect-g1" clip-path="url(#ect-cut)" opacity=".75"><use class="ect-ms" href="#ect-mr"/></g>
+</g>
+<g fill="#12B0EE">
+<rect class="ect-h" transform="rotate(-135.706)" x="-30" y="-34.462" width="134.213" height="68.924" rx="29.53"/>
+<g class="ect-m" transform="rotate(-44.226)" clip-path="url(#ect-cut)"><use class="ect-ms" href="#ect-mr"/></g>
+<rect transform="rotate(-44.966)" x="-34.462" y="-34.462" width="68.924" height="68.924" rx="29.53"/>
+</g>
+</g>
+</g>
+<path class="ect-ring" fill-rule="evenodd" clip-rule="evenodd" d="M256 68.9231C152.68 68.9231 68.9231 152.68 68.9231 256C68.9231 359.32 152.68 443.077 256 443.077C300.584 443.077 341.442 427.524 373.58 401.518C388.375 389.546 410.074 391.834 422.047 406.63C434.019 421.425 431.731 443.125 416.935 455.097C372.976 490.669 316.932 512 256 512C114.615 512 0 397.385 0 256C0 114.615 114.615 0 256 0C316.932 0 372.976 21.3311 416.935 56.903C431.731 68.8754 434.019 90.5749 422.047 105.37C410.074 120.166 388.375 122.454 373.58 110.482C341.442 84.4757 300.584 68.9231 256 68.9231Z" fill="#12B0EE"/>
+</svg>

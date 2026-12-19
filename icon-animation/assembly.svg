@@ -1,0 +1,39 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Assembly, 3.4s loop. 0-36%: four ring slices spiral in from outside and lock into the C, one after
+    another clockwise round the arc; 18-41%: the check's short leg slots down to the vertex, then the long
+    leg shoots in through the ring's opening and locks. 41-47%: the whole mark gives one small click (pulse),
+    then the exact icon rests 47-90%. 90-100%: slices and legs drift back out and fade, ready for the next pass.
+    Fragments are clipped copies of the real paths; while resting they are swapped for the unclipped paths,
+    from the moment the last leg locks (41.5%), so the click and rest show icon.svg exactly.
+    Neighbouring clips overlap by ~2° (each check leg is clipped to its own capsule, sharing a round vertex cap) so the joins never show a seam. Without CSS (or with reduced motion) only those paths render.
+  -->
+  <style>
+    .esa-p,.esa-frags,.esa-whole,.esa-mark{animation:3.4s linear infinite both}
+    .esa-p{transform-origin:256px 256px}
+    .esa-s0{animation-name:esa-s0}.esa-s1{animation-name:esa-s1}.esa-s2{animation-name:esa-s2}.esa-s3{animation-name:esa-s3}.esa-a{animation-name:esa-a}.esa-b{animation-name:esa-b}
+    .esa-frags{animation-name:esa-frags}
+    .esa-whole{animation-name:esa-whole}
+    .esa-mark{animation-name:esa-click;transform-origin:256px 256px}
+    @keyframes esa-frags{0%,41.4%{opacity:1}41.5%,89.9%{opacity:0}90%,100%{opacity:1}}
+    @keyframes esa-whole{0%,41.4%{opacity:0}41.5%,89.9%{opacity:1}90%,100%{opacity:0}}
+    @keyframes esa-click{0%,41%{transform:none;animation-timing-function:cubic-bezier(.3,0,.4,1)}43.5%{transform:scale(1.045);animation-timing-function:cubic-bezier(.4,0,.3,1)}47%,100%{transform:none}}
+    @keyframes esa-s0{0%{transform:rotate(-75deg) translate(12px,109px) scale(.7);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.25,1.12)}3%{opacity:1}24%,90%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{transform:rotate(25deg) translate(6px,55px);opacity:0}}@keyframes esa-s1{0%,4%{transform:rotate(-75deg) translate(-93px,58px) scale(.7);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.25,1.12)}10%{opacity:1}28%,90%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{transform:rotate(25deg) translate(-47px,29px);opacity:0}}@keyframes esa-s2{0%,8%{transform:rotate(-75deg) translate(-93px,-58px) scale(.7);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.25,1.12)}14%{opacity:1}32%,90%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{transform:rotate(25deg) translate(-47px,-29px);opacity:0}}@keyframes esa-s3{0%,12%{transform:rotate(-75deg) translate(12px,-109px) scale(.7);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.25,1.12)}18%{opacity:1}36%,90%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{transform:rotate(25deg) translate(6px,-55px);opacity:0}}@keyframes esa-a{0%,18%{transform:translate(-72px,-70px);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.25,1.12)}24%{opacity:1}36%,90%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{transform:translate(-36px,-35px);opacity:0}}@keyframes esa-b{0%,24%{transform:translate(150px,-146px);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.25,1)}30%{opacity:1}41%,90%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{transform:translate(75px,-73px);opacity:0}}
+    @media (prefers-reduced-motion:reduce){.esa-p,.esa-frags,.esa-whole,.esa-mark{animation:none}}
+  </style>
+  <defs><clipPath id="esa-cs0"><path d="M256 256 651 112 663 361 532 573 304 673 59 627Z"/></clipPath><clipPath id="esa-cs1"><path d="M256 256 85 640 -100 479 -164 241Z"/></clipPath><clipPath id="esa-cs2"><path d="M256 256 -164 271 -100 33 85 -128Z"/></clipPath><clipPath id="esa-cs3"><path d="M256 256 59 -115 304 -161 532 -61 663 151 651 400Z"/></clipPath><clipPath id="esa-ca"><path d="M252 314 202 365 -84 86 -34 35Z"/><circle cx="227.2" cy="339.7" r="36.5"/></clipPath><clipPath id="esa-cb"><path d="M255 368 199 311 486 32 542 89Z"/><circle cx="227.2" cy="339.7" r="36.5"/></clipPath></defs>
+  <g class="esa-mark">
+    <g class="esa-whole">
+      <path id="esa-k" fill-rule="evenodd" clip-rule="evenodd" d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z" fill="#12B0EE"/>
+      <path id="esa-r" fill-rule="evenodd" clip-rule="evenodd" d="M256 68.9231C152.68 68.9231 68.9231 152.68 68.9231 256C68.9231 359.32 152.68 443.077 256 443.077C300.584 443.077 341.442 427.524 373.58 401.518C388.375 389.546 410.074 391.834 422.047 406.63C434.019 421.425 431.731 443.125 416.935 455.097C372.976 490.669 316.932 512 256 512C114.615 512 0 397.385 0 256C0 114.615 114.615 0 256 0C316.932 0 372.976 21.3311 416.935 56.903C431.731 68.8754 434.019 90.5749 422.047 105.37C410.074 120.166 388.375 122.454 373.58 110.482C341.442 84.4757 300.584 68.9231 256 68.9231Z" fill="#12B0EE"/>
+    </g>
+    <g class="esa-frags" opacity="0">
+      <use class="esa-p esa-s0" href="#esa-r" clip-path="url(#esa-cs0)"/>
+      <use class="esa-p esa-s1" href="#esa-r" clip-path="url(#esa-cs1)"/>
+      <use class="esa-p esa-s2" href="#esa-r" clip-path="url(#esa-cs2)"/>
+      <use class="esa-p esa-s3" href="#esa-r" clip-path="url(#esa-cs3)"/>
+      <use class="esa-p esa-a" href="#esa-k" clip-path="url(#esa-ca)"/>
+      <use class="esa-p esa-b" href="#esa-k" clip-path="url(#esa-cb)"/>
+    </g>
+  </g>
+</svg>

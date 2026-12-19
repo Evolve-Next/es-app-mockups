@@ -1,0 +1,396 @@
+/* Republic Day · Variant C · Marigold Garland
+   Scoped strictly under .rep-c-*.
+   Respectful & dignified: no National Flag, no State Emblem, no standalone Ashoka Chakra.
+   Tricolour appears strictly as abstract dawn light and subtle gradient accents. */
+
+@keyframes rep-c-sway {
+  from {
+    transform: rotate(-2.8deg);
+  }
+  to {
+    transform: rotate(2.8deg);
+  }
+}
+
+@keyframes rep-c-shimmer {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rep-c-mote {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    opacity: var(--mo, 0.45);
+  }
+  80% {
+    opacity: var(--mo, 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--mdx, 18px), -36vh, 0);
+  }
+}
+
+@keyframes rep-c-greet-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rep-c-greet-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+/* ── Public Login: Hero Area (>= 900px) ────────────────────────────────── */
+.rep-c-hero {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .rep-c-hero {
+    display: block;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+  }
+}
+
+.rep-c-dawn {
+  background:
+    radial-gradient(ellipse 74% 52% at 72% 18%, rgba(255, 166, 74, 0.22) 0%, transparent 68%),
+    linear-gradient(180deg, rgba(38, 22, 10, 0.26) 0%, rgba(28, 17, 10, 0.06) 54%, rgba(20, 14, 10, 0.28) 100%);
+  inset: 0;
+  position: absolute;
+}
+
+.rep-c-motes {
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+}
+
+.rep-c-mote {
+  animation: rep-c-mote var(--md, 14s) ease-in-out var(--mdelay, 0s) infinite;
+  background: radial-gradient(circle, rgba(255, 210, 120, 0.9) 0%, rgba(255, 153, 51, 0.45) 55%, rgba(255, 153, 51, 0) 100%);
+  border-radius: 50%;
+  bottom: var(--my0, 18%);
+  height: var(--ms, 4px);
+  left: var(--mx, 50%);
+  opacity: 0;
+  position: absolute;
+  width: var(--ms, 4px);
+}
+
+/* ── Public Login: Seam & Mobile Toran ─────────────────────────────────── */
+.rep-c-seam {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .rep-c-seam {
+    bottom: 0;
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    right: var(--panel-edge, 475px);
+    top: 0;
+    width: 44px;
+    z-index: 5;
+  }
+}
+
+.rep-c-mobile-top {
+  height: 30px;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 6;
+}
+
+@media (min-width: 900px) {
+  .rep-c-mobile-top {
+    display: none;
+  }
+}
+
+.rep-c-toran {
+  overflow: visible;
+  pointer-events: none;
+  position: relative;
+}
+
+.rep-c-toran svg {
+  display: block;
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+}
+
+.rep-c-cord {
+  fill: none;
+  stroke: #8c5a2b;
+  stroke-linecap: round;
+  stroke-width: 1.4;
+}
+
+.rep-c-toran--header .rep-c-cord {
+  stroke-width: 1.5;
+}
+
+.rep-c-bloom {
+  animation: rep-c-shimmer 4.4s ease-in-out var(--bd, 0s) infinite;
+}
+
+/* ── Header: Marigold & Brass Bell Tassel (>= 900px) ───────────────────── */
+.rep-c-header-tassel {
+  align-self: stretch;
+  display: inline-flex;
+  justify-content: center;
+  pointer-events: none;
+  position: relative;
+  width: 28px;
+}
+
+.rep-c-tassel-pendulum {
+  align-items: center;
+  animation: rep-c-sway 5.2s ease-in-out -1s infinite alternate;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 50% 0;
+}
+
+.rep-c-tassel-thread {
+  background: linear-gradient(180deg, rgba(255, 153, 51, 0.35), #d96b00);
+  display: block;
+  height: 8px;
+  width: 1.5px;
+}
+
+.rep-c-tassel-svg {
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.18));
+  height: 26px;
+  width: 26px;
+}
+
+[data-theme="dark"] .rep-c-tassel-svg {
+  filter: drop-shadow(0 0 6px rgba(255, 178, 72, 0.3));
+}
+
+/* ── Header: Bottom Mini-Toran (>= 820px) ──────────────────────────────── */
+.rep-c-header-toran {
+  height: 16px;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+/* ── Dashboard Greeting Banner (Engage & Emerge) ───────────────────────── */
+.rep-c-greeting {
+  align-items: center;
+  animation: rep-c-greet-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  background:
+    linear-gradient(
+      102deg,
+      color-mix(in srgb, #ff9933 10%, var(--bg-surface)) 0%,
+      var(--bg-surface) 52%,
+      color-mix(in srgb, #f5b942 8%, var(--bg-surface)) 100%
+    );
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  display: flex;
+  gap: 12px;
+  isolation: isolate;
+  min-height: 48px;
+  overflow: hidden;
+  padding: 9px 50px 9px 14px;
+  position: relative;
+}
+
+.rep-c-greeting::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 153, 51, 0.78) 24%,
+    rgba(255, 208, 102, 0.96) 50%,
+    rgba(255, 153, 51, 0.78) 76%,
+    transparent
+  );
+  content: "";
+  height: 2px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 1;
+}
+
+[data-theme="dark"] .rep-c-greeting {
+  background:
+    linear-gradient(
+      102deg,
+      color-mix(in srgb, #ff9933 13%, var(--bg-surface)) 0%,
+      var(--bg-surface) 52%,
+      color-mix(in srgb, #f5b942 10%, var(--bg-surface)) 100%
+    );
+  border-color: var(--border-strong);
+}
+
+.rep-c-greeting.rep-c-leaving {
+  animation: rep-c-greet-out 0.2s ease-in forwards;
+}
+
+.rep-c-greeting-emblem {
+  flex: none;
+  height: 30px;
+  position: relative;
+  width: 30px;
+  z-index: 1;
+}
+
+.rep-c-greeting-text {
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  margin: 0;
+  position: relative;
+  text-wrap: pretty;
+  z-index: 1;
+}
+
+.rep-c-greeting-text b {
+  color: #c25100;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .rep-c-greeting-text b {
+  color: #ffb35c;
+}
+
+@media (min-width: 900px) {
+  .rep-c-greeting-text {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 599px) {
+  .rep-c-greeting {
+    gap: 10px;
+    padding: 9px 44px 9px 12px;
+  }
+  .rep-c-greeting-emblem {
+    height: 24px;
+    width: 24px;
+  }
+  .rep-c-greeting-text {
+    font-size: 13px;
+    line-height: 1.32;
+  }
+}
+
+.rep-c-greeting-motif {
+  height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 35%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 35%, #000 100%);
+  opacity: 0.68;
+  pointer-events: none;
+  position: absolute;
+  right: 36px;
+  top: 0;
+  width: 220px;
+  z-index: 0;
+}
+
+@media (max-width: 599px) {
+  .rep-c-greeting-motif {
+    opacity: 0.36;
+    right: 10px;
+    width: 150px;
+  }
+}
+
+.rep-c-greeting-close {
+  align-items: center;
+  background: var(--overlay-dark-5);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background-color 0.15s ease, color 0.15s ease;
+  width: 28px;
+  z-index: 2;
+}
+
+.rep-c-greeting-close::after {
+  content: "";
+  inset: -6px;
+  position: absolute;
+}
+
+.rep-c-greeting-close:hover {
+  background: var(--overlay-dark-10);
+  color: var(--text-primary);
+}
+
+.rep-c-greeting-close:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 2px;
+}
+
+.rep-c-greeting-close svg {
+  height: 16px;
+  width: 16px;
+}
+
+/* ── Reduced Motion (?motion=reduce OR prefers-reduced-motion) ─────────── */
+@media (prefers-reduced-motion: reduce) {
+  .rep-c-motes,
+  .rep-c-mote {
+    display: none;
+  }
+  .rep-c-bloom,
+  .rep-c-tassel-pendulum,
+  .rep-c-greeting,
+  .rep-c-greeting.rep-c-leaving {
+    animation: none;
+  }
+}
+
+[data-motion="reduce"] .rep-c-motes,
+[data-motion="reduce"] .rep-c-mote {
+  display: none;
+}
+
+[data-motion="reduce"] .rep-c-bloom,
+[data-motion="reduce"] .rep-c-tassel-pendulum,
+[data-motion="reduce"] .rep-c-greeting,
+[data-motion="reduce"] .rep-c-greeting.rep-c-leaving {
+  animation: none;
+}
