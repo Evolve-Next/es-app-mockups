@@ -1,0 +1,92 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    "Origami napkin", 3.6s loop. The mark is a printed sheet creased along x=256 and y=256; the
+    circle's symmetry makes every folded quarter of the ring land exactly on another.
+      2-13%   the right half hinges over the left (back face shows a light tint)
+      13-24%  the top half folds down: the mark is now a quarter-circle stack of layers
+      24-30%  the stack, drifted to the centre as it shrank, is pressed flat
+      30-41%  the top unfolds, 41-53% the right half swings back open
+      53-59%  the two creases flatten out
+      59-100% rest on the exact icon.svg
+    The static mark (.esr-st) renders by default; the folding quarters (.esr-p) are opacity="0" and
+    only swap in while the mark sits at rest, so without CSS or with reduced motion it is icon.svg.
+  -->
+  <style>
+    .esr-a { animation: 3.6s infinite both; transform-box: view-box; transform-origin: 256px 256px; }
+    .esr-st { animation-name: esr-st; animation-timing-function: step-end; }
+    .esr-p { animation-name: esr-p; animation-timing-function: cubic-bezier(.45, 0, .55, 1); transform-origin: 128px 384px; }
+    .esr-v { animation-name: esr-v; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+    .esr-h { animation-name: esr-h; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+    .esr-ob { animation-name: esr-ob; animation-timing-function: linear; }
+    .esr-otr { animation-name: esr-otr; animation-timing-function: linear; }
+    .esr-otl { animation-name: esr-otl; animation-timing-function: linear; }
+    .esr-tlb { animation-name: esr-tlb; animation-timing-function: linear; }
+    .esr-cr { animation-name: esr-cr; animation-timing-function: ease-out; }
+
+    @keyframes esr-st { 0% { opacity: 1; } 1% { opacity: 0; } 59%, 100% { opacity: 1; } }
+    @keyframes esr-p {
+      0%, 0.9% { opacity: 0; }
+      1%, 2% { opacity: 1; transform: none; }
+      13% { transform: translate(64px, 0); }
+      24%, 30% { transform: translate(128px, -128px) scale(1.15); }
+      27% { transform: translate(128px, -128px) scale(1.07); }
+      41% { transform: translate(64px, 0); }
+      53%, 59% { opacity: 1; transform: none; }
+      59.1%, 100% { opacity: 0; transform: none; }
+    }
+    @keyframes esr-v {
+      0%, 2% { transform: scaleX(1); } 13%, 41% { transform: scaleX(-1); } 53%, 100% { transform: scaleX(1); }
+    }
+    @keyframes esr-h {
+      0%, 13% { transform: scaleY(1); } 24%, 30% { transform: scaleY(-1); } 41%, 100% { transform: scaleY(1); }
+    }
+    @keyframes esr-ob {
+      0%, 2% { opacity: 0; } 7.4% { opacity: .4; } 7.6%, 46.9% { opacity: 1; } 47.1% { opacity: .4; } 53%, 100% { opacity: 0; }
+    }
+    @keyframes esr-otr {
+      0%, 2% { opacity: 0; } 7.4% { opacity: .4; } 7.6%, 18.4% { opacity: 1; } 18.6% { opacity: .4; }
+      24%, 30% { opacity: 0; } 35.4% { opacity: .4; } 35.6%, 46.9% { opacity: 1; } 47.1% { opacity: .4; } 53%, 100% { opacity: 0; }
+    }
+    @keyframes esr-otl { 0%, 13% { opacity: 0; } 18.5%, 35.5% { opacity: .4; } 41%, 100% { opacity: 0; } }
+    @keyframes esr-tlb { 0%, 18.4% { opacity: 0; } 18.6%, 35.4% { opacity: 1; } 35.6%, 100% { opacity: 0; } }
+    @keyframes esr-cr { 0%, 52% { opacity: 0; } 53% { opacity: .9; } 58.5%, 100% { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .esr-a { animation: none; }
+    }
+  </style>
+  <defs>
+    <path id="esr-k" fill-rule="evenodd" clip-rule="evenodd"
+      d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z" />
+    <path id="esr-r" fill-rule="evenodd" clip-rule="evenodd"
+      d="M256 68.9231C152.68 68.9231 68.9231 152.68 68.9231 256C68.9231 359.32 152.68 443.077 256 443.077C300.584 443.077 341.442 427.524 373.58 401.518C388.375 389.546 410.074 391.834 422.047 406.63C434.019 421.425 431.731 443.125 416.935 455.097C372.976 490.669 316.932 512 256 512C114.615 512 0 397.385 0 256C0 114.615 114.615 0 256 0C316.932 0 372.976 21.3311 416.935 56.903C431.731 68.8754 434.019 90.5749 422.047 105.37C410.074 120.166 388.375 122.454 373.58 110.482C341.442 84.4757 300.584 68.9231 256 68.9231Z" />
+    <g id="esr-m"><use href="#esr-k" /><use href="#esr-r" /></g>
+    <clipPath id="esr-bl"><rect x="0" y="255" width="257" height="257" /></clipPath>
+    <clipPath id="esr-br"><rect x="255" y="255" width="257" height="257" /></clipPath>
+    <clipPath id="esr-tl"><rect x="0" y="0" width="257" height="257" /></clipPath>
+    <clipPath id="esr-tr"><rect x="255" y="0" width="257" height="257" /></clipPath>
+    <clipPath id="esr-mc"><use href="#esr-k" /><use href="#esr-r" /></clipPath>
+  </defs>
+
+  <g class="esr-a esr-st"><use href="#esr-m" fill="#12B0EE" /></g>
+
+  <g class="esr-a esr-p" opacity="0">
+    <g clip-path="url(#esr-bl)"><use href="#esr-m" fill="#12B0EE" /></g>
+    <g class="esr-a esr-v"><g clip-path="url(#esr-br)">
+      <use href="#esr-m" fill="#12B0EE" /><use class="esr-a esr-ob" href="#esr-m" fill="#7FD6F7" opacity="0" />
+    </g></g>
+    <g class="esr-a esr-h">
+      <g clip-path="url(#esr-tl)">
+        <use href="#esr-m" fill="#12B0EE" /><use class="esr-a esr-otl" href="#esr-m" fill="#7FD6F7" opacity="0" />
+      </g>
+      <g class="esr-a esr-v"><g clip-path="url(#esr-tr)">
+        <use href="#esr-m" fill="#12B0EE" /><use class="esr-a esr-otr" href="#esr-m" fill="#7FD6F7" opacity="0" />
+      </g></g>
+      <!-- once the top half passes edge-on, its left quarter becomes the uppermost layer -->
+      <g class="esr-a esr-tlb" clip-path="url(#esr-tl)" opacity="0"><use href="#esr-m" fill="#7FD6F7" /></g>
+    </g>
+    <g class="esr-a esr-cr" clip-path="url(#esr-mc)" fill="#7FD6F7" opacity="0">
+      <rect x="252" y="0" width="8" height="512" /><rect x="0" y="252" width="512" height="8" />
+    </g>
+  </g>
+</svg>

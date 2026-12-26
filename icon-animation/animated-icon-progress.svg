@@ -1,0 +1,118 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Indeterminate loader: the ring behaves like MUI's CircularProgress (1.4s rotate + grow/shrink arc),
+    mirrored to run anti-clockwise, around the static check.
+    Without CSS the presentation attributes alone render the static icon.svg.
+  -->
+  <style>
+    /*
+      MUI's dash values are for a 126.92 circumference; this ring's is 1391.96, so they are scaled by 10.967:
+      1 -> 10.97, 100 -> 1096.72, 200 -> 2193.45, -15 -> -164.51, -126 -> -1381.87
+    */
+    .esp-ring {
+      transform-origin: 256px 256px;
+      animation:
+        esp-rotate 1.4s linear infinite,
+        esp-dash 1.4s ease-in-out infinite;
+    }
+
+    /*
+      Check runs the looped icon's draw / pop / hold / wipe on a 2.8s cycle (two spinner turns):
+      drawn 0.15-0.6s, pops, holds, wiped 2.2-2.65s.
+      Check centreline length ~ 259.9: dash 261, gap 263; offset 262 hides it before the start, -262 after the end.
+    */
+    .esp-check-stroke {
+      stroke-dasharray: 261 263;
+      animation:
+        esp-check-draw 2.8s linear infinite,
+        esp-check-stroke 2.8s linear infinite;
+    }
+
+    /* While the check rests, the round-capped stroke is swapped for the exact filled check */
+    .esp-check-fill {
+      animation: esp-check-fill 2.8s linear infinite;
+    }
+
+    .esp-check {
+      transform-origin: 268px 275px;
+      animation: esp-check-pop 2.8s linear infinite;
+    }
+
+    @keyframes esp-check-draw {
+      0%, 5.357% { stroke-dashoffset: 262; animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1); }
+      21.429%, 78.571% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+      94.643%, 100% { stroke-dashoffset: -262; }
+    }
+
+    @keyframes esp-check-stroke {
+      0%, 21.429% { opacity: 1; }
+      21.464%, 78.536% { opacity: 0; }
+      78.571%, 100% { opacity: 1; }
+    }
+
+    @keyframes esp-check-fill {
+      0%, 21.429% { opacity: 0; }
+      21.464%, 78.536% { opacity: 1; }
+      78.571%, 100% { opacity: 0; }
+    }
+
+    @keyframes esp-check-pop {
+      0%, 21.429% { transform: scale(1); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
+      26.679% { transform: scale(1.12); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+      31.929% { transform: scale(0.97); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+      36.429%, 100% { transform: scale(1); }
+    }
+
+    @keyframes esp-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes esp-dash {
+      0% {
+        stroke-dasharray: 10.97 2193.45;
+        stroke-dashoffset: 0;
+      }
+      50% {
+        stroke-dasharray: 1096.72 2193.45;
+        stroke-dashoffset: -164.51;
+      }
+      100% {
+        stroke-dasharray: 10.97 2193.45;
+        stroke-dashoffset: -1381.87;
+      }
+    }
+
+    /* Keep a slow, steady spin of the logo's ring so loading is still signalled; the check stays still */
+    @media (prefers-reduced-motion: reduce) {
+      .esp-ring {
+        animation: esp-rotate 2.8s linear infinite;
+      }
+
+      .esp-check,
+      .esp-check-stroke,
+      .esp-check-fill {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!--
+    Full circle, drawn anti-clockwise from the top end of the logo's ring.
+    Its first ~997 units are the logo's ring, which the dasharray attribute shows when CSS is absent
+    (996.9 lands the end cap where icon.svg has it).
+  -->
+  <path class="esp-ring"
+    d="M395.252 83.696A221.538 221.538 0 1 0 395.252 428.304A221.538 221.538 0 0 0 395.252 83.696"
+    stroke="#12B0EE" stroke-width="68.923" stroke-linecap="round" stroke-dasharray="996.9 2000" />
+
+  <g class="esp-check">
+    <path class="esp-check-stroke" opacity="0"
+      d="M175.186 288.948L227.203 339.7L361.396 209.082"
+      stroke="#12B0EE" stroke-width="68.923" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="esp-check-fill"
+      fill-rule="evenodd" clip-rule="evenodd"
+      d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z"
+      fill="#12B0EE" />
+  </g>
+</svg>

@@ -1,0 +1,322 @@
+/* Christmas · D · Holiday post. Everything is pointer-events:none except the greeting's close button.
+   Festival colours: red #C8172C, pine #1F6B4A, kraft #D2AE78, cream #F6EFE2, gold #D9A93A. */
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap");
+
+.xmas-d-hand {
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  font-weight: 600;
+}
+
+/* ── Public: hero ──────────────────────────────────────────────────────── */
+.xmas-d-hero {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+/* A warm lamp-lit corner behind the stamp, so white ink reads on any of the four photos */
+.xmas-d-wash {
+  background:
+    radial-gradient(52% 46% at 82% 14%, rgba(58, 22, 10, 0.5), rgba(58, 22, 10, 0) 72%),
+    linear-gradient(180deg, rgba(40, 18, 8, 0.2), rgba(40, 18, 8, 0) 50%);
+  inset: 0;
+  position: absolute;
+}
+
+.xmas-d-postwrap {
+  position: absolute;
+  right: clamp(40px, 9%, 110px);
+  top: 96px;
+  transform: rotate(-7deg);
+  transform-origin: 100% 0;
+}
+
+.xmas-d-post {
+  display: block;
+  font-family: Roboto, system-ui, sans-serif;
+  height: auto;
+  width: clamp(210px, 23vw, 300px);
+}
+
+.xmas-d-stamp {
+  animation: xmas-d-lay 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.xmas-d-ink {
+  animation: xmas-d-press 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) 0.9s both;
+  transform-box: fill-box;
+  transform-origin: 20% 50%;
+}
+
+@keyframes xmas-d-lay {
+  from { opacity: 0; transform: translateY(-10px) rotate(4deg); }
+}
+
+@keyframes xmas-d-press {
+  from { opacity: 0; transform: scale(1.14); }
+}
+
+/* ── Public: twine down the seam ───────────────────────────────────────── */
+.xmas-d-twine {
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+}
+
+.xmas-d-twine::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.xmas-d-twine-v {
+  background: repeating-linear-gradient(-52deg, #f6efe2 0 4.5px, #c8172c 4.5px 9px);
+  border-radius: 3px;
+  bottom: 0;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.35);
+  display: none;
+  right: calc(var(--panel-edge) - 2.5px);
+  top: 0;
+  width: 5px;
+}
+
+.xmas-d-twine-v::after {
+  background: linear-gradient(90deg, rgba(60, 20, 10, 0.4), rgba(255, 255, 255, 0.28) 45%, rgba(60, 20, 10, 0.42));
+  border-radius: 3px;
+}
+
+.xmas-d-twine-h {
+  background: repeating-linear-gradient(52deg, #f6efe2 0 3.5px, #c8172c 3.5px 7px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  height: 4px;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+.xmas-d-twine-h::after {
+  background: linear-gradient(180deg, rgba(60, 20, 10, 0.3), rgba(255, 255, 255, 0.25) 45%, rgba(60, 20, 10, 0.35));
+}
+
+.xmas-d-knot {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  /* The knot is at x=110 of 150 in the SVG, so 40px of bow sits past the seam, over the panel's padding */
+  right: calc(var(--panel-edge) - 40px);
+  top: clamp(250px, 37%, 420px);
+  z-index: 6;
+}
+
+.xmas-d-bow {
+  display: block;
+  overflow: visible;
+}
+
+/* The tag swings once, as if just hung, and comes to rest: nothing keeps moving */
+.xmas-d-swing {
+  --amp: 4deg;
+  animation: xmas-d-once 3.2s ease-in-out 0.3s both;
+  transform-origin: 110px 28px;
+}
+
+@keyframes xmas-d-once {
+  0% { transform: rotate(var(--amp)); }
+  24% { transform: rotate(calc(var(--amp) * -0.62)); }
+  45% { transform: rotate(calc(var(--amp) * 0.38)); }
+  64% { transform: rotate(calc(var(--amp) * -0.2)); }
+  82% { transform: rotate(calc(var(--amp) * 0.08)); }
+  100% { transform: rotate(0deg); }
+}
+
+.xmas-d-mtag {
+  pointer-events: none;
+  position: absolute;
+  right: 22px;
+  top: 2px;
+  z-index: 5;
+}
+
+.xmas-d-mtag .xmas-d-htag,
+.xmas-d-hang .xmas-d-htag {
+  --amp: 7deg;
+  animation: xmas-d-once 2.8s ease-in-out 0.2s both;
+  display: block;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22));
+  transform-origin: 50% 0;
+}
+
+@media (min-width: 900px) {
+  .xmas-d-twine-v,
+  .xmas-d-knot { display: block; }
+  .xmas-d-twine-h,
+  .xmas-d-mtag { display: none; }
+}
+
+/* ── Header: tag ───────────────────────────────────────────────────────── */
+.xmas-d-hang {
+  align-self: flex-start;
+  display: inline-flex;
+  height: 50px;
+  margin-right: 6px;
+  pointer-events: none;
+}
+
+/* ── Header: cards pegged on twine ─────────────────────────────────────── */
+.xmas-d-line {
+  height: 100%;
+  width: 100%;
+}
+
+.xmas-d-line svg {
+  display: block;
+  overflow: visible;
+}
+
+.xmas-d-peg {
+  animation: xmas-d-settle 2.6s cubic-bezier(0.3, 0, 0.3, 1) var(--d) both;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.22));
+  transform: rotate(var(--tilt));
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+@keyframes xmas-d-settle {
+  0% { transform: rotate(calc(var(--tilt) + 16deg)); }
+  30% { transform: rotate(calc(var(--tilt) - 9deg)); }
+  55% { transform: rotate(calc(var(--tilt) + 5deg)); }
+  78% { transform: rotate(calc(var(--tilt) - 2deg)); }
+  100% { transform: rotate(var(--tilt)); }
+}
+
+/* ── Greeting: a sealed letter ─────────────────────────────────────────── */
+.xmas-d-greeting {
+  align-items: center;
+  animation: xmas-d-in 0.45s ease-out both;
+  background: color-mix(in srgb, #d2ae78 8%, var(--bg-surface));
+  border: 1px solid color-mix(in srgb, #b98a4e 30%, var(--border-main));
+  border-radius: 12px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  display: flex;
+  gap: 12px;
+  overflow: hidden;
+  padding: 12px 56px 8px 14px;
+  position: relative;
+}
+
+/* Holiday airmail edge */
+.xmas-d-greeting::before {
+  background: repeating-linear-gradient(-52deg, #c8172c 0 12px, transparent 12px 20px, #1f6b4a 20px 32px, transparent 32px 40px);
+  content: "";
+  height: 4px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.xmas-d-g-seal {
+  animation: xmas-d-seal 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) 0.35s both;
+  display: inline-flex;
+  filter: drop-shadow(0 2px 3px rgba(90, 0, 10, 0.35));
+  flex: none;
+}
+
+.xmas-d-g-seal svg { display: block; height: 36px; width: 36px; }
+
+.xmas-d-g-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.xmas-d-g-text b {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.xmas-d-g-stamp {
+  display: inline-flex;
+  flex: none;
+  transform: rotate(3deg);
+}
+
+.xmas-d-g-stamp svg { display: block; height: 40px; width: auto; }
+
+.xmas-d-g-waves {
+  stroke: color-mix(in srgb, var(--text-primary) 42%, transparent);
+}
+
+.xmas-d-g-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+}
+
+.xmas-d-g-close:hover {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+
+.xmas-d-g-close:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 2px;
+}
+
+.xmas-d-leaving {
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+@keyframes xmas-d-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes xmas-d-seal {
+  from { opacity: 0; transform: scale(1.5) rotate(-18deg); }
+}
+
+@media (max-width: 640px) {
+  .xmas-d-g-stamp { display: none; }
+  .xmas-d-greeting { align-items: flex-start; gap: 10px; padding: 14px 46px 10px 12px; }
+  .xmas-d-g-seal svg { height: 30px; width: 30px; }
+  .xmas-d-g-text { font-size: 13px; line-height: 1.45; }
+  .xmas-d-g-text b { font-size: 14px; }
+  .xmas-d-g-close { right: 4px; top: 6px; transform: none; }
+}
+
+/* ── Reduced motion: every ornament stays, nothing moves ───────────────── */
+.xmas-d-still,
+.xmas-d-still *,
+.xmas-d-still .xmas-d-htag {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="xmas-d-"],
+  [class*=" xmas-d-"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

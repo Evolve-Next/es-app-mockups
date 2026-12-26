@@ -1,0 +1,247 @@
+/* Republic Day · E · Kolam at dawn. Everything is pointer-events:none except the greeting's close button.
+   Colours: saffron #FF9933 and India green #138808 rings, white dots, navy #000080 for tiny accents only.
+   The three colours are never stacked as stripes; there is no flag, emblem or chakra. Only one-off draw-ins animate. */
+
+:root[data-motion="reduce"] [class*="rep-e-"],
+:root[data-motion="reduce"] [class*="rep-e-"] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="rep-e-"],
+  [class*="rep-e-"] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes rep-e-trace {
+  from { stroke-dashoffset: 1.03; }
+}
+
+@keyframes rep-e-fade {
+  from { opacity: 0; }
+}
+
+@keyframes rep-e-pop {
+  from { opacity: 0; transform: scale(0.4); }
+}
+
+/* ── Lattice (hero corner + greeting): a ring around every dot ───────── */
+.rep-e-ring {
+  animation: rep-e-trace 1s cubic-bezier(0.3, 0.1, 0.2, 1) var(--dl) backwards;
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.rep-e-dot {
+  animation: rep-e-fade 0.45s ease-out var(--dl) backwards;
+  fill: #fff;
+}
+
+.rep-e-dia { opacity: 0.85; }
+
+/* ── Public: hero ──────────────────────────────────────────────────────── */
+.rep-e-hero {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.rep-e-wash {
+  background:
+    radial-gradient(72% 62% at 100% 0%, rgba(255, 153, 51, 0.34), rgba(255, 153, 51, 0) 66%),
+    linear-gradient(180deg, rgba(8, 12, 48, 0.5) 0%, rgba(8, 12, 48, 0.24) 50%, rgba(8, 12, 48, 0.34) 100%);
+  inset: 0;
+  position: absolute;
+}
+
+.rep-e-patch {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.28));
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 24%, rgba(0, 0, 0, 0) 70%);
+  mask-image: radial-gradient(circle at 100% 0%, #000 24%, rgba(0, 0, 0, 0) 70%);
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: clamp(380px, 66%, 640px);
+}
+
+.rep-e-lattice { display: block; height: auto; width: 100%; }
+
+/* ── Border motifs: the seam (≥900px), the form's top edge (<900px) and the header edge ───── */
+.rep-e-seam {
+  bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  right: calc(var(--panel-edge, 475px) - 14px);
+  top: 0;
+  width: 28px;
+  z-index: 6;
+}
+
+@media (max-width: 899.98px) {
+  .rep-e-seam { display: none; }
+}
+
+.rep-e-strip {
+  height: 22px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 6;
+}
+
+.rep-e-hl { inset: 0; pointer-events: none; position: absolute; }
+
+.rep-e-seam svg,
+.rep-e-strip svg,
+.rep-e-hl svg { display: block; overflow: visible; }
+
+.rep-e-line {
+  fill: none;
+  stroke: #7D8794;
+  stroke-dasharray: 0.1 5;
+  stroke-linecap: round;
+  stroke-opacity: 0.7;
+  stroke-width: 1.4;
+}
+
+.rep-e-m circle:not(.rep-e-wdot) { fill: none; stroke-width: 1.4; }
+
+.rep-e-m {
+  animation: rep-e-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.5s + var(--i) * 0.07s) backwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* White is dots only; on the light panel they get a hairline so they don't vanish */
+.rep-e-wdot { fill: #fff; stroke: rgba(0, 0, 128, 0.4); stroke-width: 0.8; }
+.rep-e-ndot { fill: #000080; opacity: 0.7; }
+
+:root[data-theme="dark"] .rep-e-wdot { stroke: none; }
+:root[data-theme="dark"] .rep-e-ndot { fill: #6F78E8; opacity: 0.8; }
+
+/* ── Header: rosette ──────────────────────────────────────────────────── */
+.rep-e-hang {
+  align-items: center;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  pointer-events: none;
+  width: 40px;
+}
+
+.rep-e-rosette { animation: rep-e-fade 0.6s ease-out 0.3s backwards; overflow: visible; }
+
+/* ── Greeting: a calm surface card, product tokens only ─────────────── */
+.rep-e-greeting {
+  align-items: center;
+  animation: rep-e-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  background:
+    radial-gradient(46% 150% at 100% 50%, rgba(255, 153, 51, 0.13), rgba(255, 153, 51, 0) 72%),
+    var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  display: flex;
+  gap: 14px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 56px 10px 16px;
+  position: relative;
+}
+
+@keyframes rep-e-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.rep-e-greeting.rep-e-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.rep-e-g-lattice { display: block; height: auto; width: 100%; }
+.rep-e-g-lattice .rep-e-ring { stroke-width: 1.1; }
+.rep-e-g-lattice .rep-e-dot { fill: var(--text-disabled); }
+
+.rep-e-g-icon { flex: none; line-height: 0; position: relative; z-index: 1; }
+.rep-e-g-icon svg { display: block; height: 34px; width: 34px; }
+
+.rep-e-g-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  padding-right: 120px;
+  position: relative;
+  text-wrap: pretty;
+  z-index: 1;
+}
+
+.rep-e-g-text b {
+  color: var(--text-primary);
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 20px;
+}
+
+.rep-e-g-motif {
+  line-height: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.rep-e-g-motif { width: 60px; }
+
+.rep-e-g-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  margin-top: -20px;
+  padding: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  width: 40px;
+  z-index: 2;
+}
+
+.rep-e-g-close:hover { background: var(--overlay-dark-8); color: var(--text-primary); }
+.rep-e-g-close:focus-visible { outline: 2px solid var(--primary-main); outline-offset: 1px; }
+
+@media (max-width: 719.98px) {
+  .rep-e-g-motif { display: none; }
+  .rep-e-g-text { padding-right: 0; }
+  .rep-e-greeting { padding-right: 52px; }
+}
+
+@media (max-width: 479.98px) {
+  .rep-e-greeting { gap: 10px; padding: 10px 48px 10px 12px; }
+  .rep-e-g-icon svg { height: 30px; width: 30px; }
+  .rep-e-g-text { font-size: 13px; line-height: 19px; }
+  .rep-e-g-text b { font-size: 15px; }
+}

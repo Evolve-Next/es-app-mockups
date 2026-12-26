@@ -1,0 +1,742 @@
+/* The builder screen every option shares: today's header (NavigationBar.module.scss on prod, compiled as is), the
+   canvas, the "Create a Node" panel with its tab, and the toolbar. Options change only where undo, redo and history
+   sit; they add their own CSS in their page. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font: 14px/1.43 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+.mui-icon { width: 1em; height: 1em; fill: currentColor; flex: none; font-size: 24px; display: inline-block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* MUI ButtonBase */
+button {
+  -webkit-tap-highlight-color: transparent;
+  align-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  user-select: none;
+}
+button:disabled { cursor: default; pointer-events: none; }
+button:focus { outline: none; }
+kbd { font-family: inherit; }
+
+/* MUI Chip, small outlined */
+.MuiChip-root {
+  align-items: center;
+  border-radius: 16px;
+  display: inline-flex;
+  font-size: 13px;
+  height: 24px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.MuiChip-icon { font-size: 16px; width: 16px; height: 16px; }
+
+/* ── Header: NavigationBar.module.scss on prod ─────────────────────────── */
+.Wrapper {
+  align-items: center;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-main);
+  column-gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  height: 65px;
+  padding: 0 16px;
+  position: relative;
+  z-index: 1201;
+  container-type: inline-size;
+}
+
+.Start {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+}
+
+.Logo {
+  display: inline-flex;
+  flex: none;
+  height: 28px;
+}
+.Logo svg {
+  height: 100%;
+  width: auto;
+}
+.Logo:is(img) {
+  max-width: 96px;
+  object-fit: contain;
+}
+
+.Start .Divider {
+  align-self: center;
+  border-color: var(--border-subtle);
+  height: 28px;
+}
+
+.Flow {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.FlowTitle {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.PlatformChip {
+  border: 2px solid var(--platform-color);
+  color: var(--platform-color);
+  flex: none;
+  font-weight: 500;
+}
+.PlatformChip .MuiChip-icon {
+  color: var(--platform-color);
+  margin-inline: 8px -2px;
+}
+.PlatformChip .MuiChip-label {
+  padding-inline: 8px;
+}
+
+.ChatFlowName {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ChatFlowLimit {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.Centre {
+  display: flex;
+  justify-content: center;
+}
+
+.FindTrigger {
+  align-items: center;
+  background: var(--bg-subtle);
+  border: 1px solid transparent;
+  border-radius: 18px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 6px;
+  height: 36px;
+  padding: 0 6px 0 10px;
+}
+.FindTrigger svg {
+  font-size: 18px;
+}
+.FindTrigger:hover {
+  background: var(--bg-highlight);
+  color: var(--text-primary);
+}
+.FindTrigger:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 2px;
+}
+.FindTrigger[aria-expanded=true] {
+  visibility: hidden;
+}
+
+.FindTriggerLabel {
+  display: none;
+}
+
+.FindTriggerKeys {
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  display: none;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  height: 20px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+
+.End {
+  align-items: center;
+  display: flex;
+  gap: 2px;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.Action {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  font: inherit;
+  gap: 2px;
+  justify-content: center;
+  min-width: 48px;
+  padding: 6px 8px 4px;
+}
+.Action > svg {
+  font-size: 22px;
+}
+.Action > .MuiCircularProgress-root {
+  margin: 1px;
+}
+.Action:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+.Action:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 1px;
+}
+.Action:disabled {
+  cursor: default;
+  color: var(--text-disabled);
+}
+.Action[aria-busy=true]:disabled {
+  color: var(--text-secondary);
+}
+
+.ActionLabel {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.ExportCompact {
+  display: none;
+}
+
+.ProblemsErrors,
+.ProblemsErrors:hover:not(:disabled) {
+  color: var(--error-main);
+}
+
+.ProblemsWarnings,
+.ProblemsWarnings:hover:not(:disabled) {
+  color: var(--warning-main);
+}
+
+.ActionsDivider {
+  align-self: center;
+  background: var(--border-subtle);
+  flex: none;
+  height: 28px;
+  margin-inline: 4px;
+  width: 1px;
+}
+
+.WithHistory {
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+}
+
+.UndoGroup {
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  display: inline-flex;
+  flex: none;
+  margin-inline-end: 6px;
+  padding: 1px;
+}
+
+.UndoButton {
+  border-radius: 8px;
+  color: var(--text-primary);
+  height: 36px;
+  width: 32px;
+}
+.UndoButton svg {
+  font-size: 20px;
+}
+.UndoButton:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+.UndoButton[aria-expanded=true] {
+  background: var(--primary-soft);
+}
+.UndoButton:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 1px;
+}
+.UndoButton:disabled {
+  color: var(--text-disabled);
+}
+
+.UndoCaret {
+  width: 24px;
+}
+.UndoCaret svg {
+  font-size: 18px;
+}
+
+[dir=rtl] .UndoIcon {
+  transform: scaleX(-1);
+}
+
+.UndoListTrigger {
+  display: inline-flex;
+}
+
+.HistoryPaper {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--shadow-popover);
+  max-width: calc(100vw - 32px);
+  width: 340px;
+}
+
+.HistoryHead {
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 16px;
+}
+
+.HistoryList {
+  max-height: min(360px, 60dvh);
+  overflow: auto;
+  padding: 6px;
+}
+
+.HistoryRow {
+  align-items: center;
+  border-inline-start: 3px solid transparent;
+  border-radius: 8px;
+  column-gap: 10px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 44px;
+  padding: 6px 8px;
+  row-gap: 2px;
+  white-space: normal;
+}
+.HistoryRow[aria-checked=true] {
+  background: var(--primary-soft);
+  border-inline-start-color: var(--primary-main);
+}
+
+.HistoryIcon {
+  align-items: center;
+  background: var(--bg-subtle);
+  border-radius: 6px;
+  color: var(--info-dark);
+  display: inline-flex;
+  font-size: 18px;
+  grid-row: 1/3;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+.HistoryTitle {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.HistoryNote {
+  color: var(--text-secondary);
+  font-size: 12px;
+  grid-column: 2;
+}
+
+.HistoryTime {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  grid-column: 3;
+  grid-row: 1/3;
+}
+
+.HistoryUndone .HistoryTitle {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.HistoryUndone .HistoryIcon {
+  color: var(--text-secondary);
+}
+
+.HistoryHere {
+  align-items: center;
+  color: var(--info-dark);
+  display: flex;
+  font-size: 12px;
+  font-weight: 500;
+  gap: 8px;
+  list-style: none;
+  padding: 4px 8px;
+}
+.HistoryHere::before, .HistoryHere::after {
+  background: var(--primary-line);
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+
+.HistoryFoot {
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  display: flex;
+  font-size: 12px;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 16px;
+}
+.HistoryFoot kbd {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.HistoryEsc {
+  flex: none;
+  white-space: nowrap;
+}
+
+@container (min-width: 700px) {
+  .FindTriggerLabel {
+    display: inline;
+  }
+}
+@container (min-width: 1100px) {
+  .FindTriggerKeys {
+    display: inline-flex;
+  }
+}
+.ExportGroup {
+  align-items: center;
+  display: inline-flex;
+  gap: 2px;
+}
+
+@container (max-width: 560px) {
+  .Start {
+    gap: 8px;
+    margin-left: -8px;
+  }
+  .Divider,
+  .ChatFlowLimit,
+  .ActionsDivider,
+  .ExportWide,
+  .UndoListTrigger {
+    display: none;
+  }
+  .UndoGroup {
+    margin-inline-end: 2px;
+  }
+  .ExportCompact {
+    display: inline-flex;
+  }
+  .Action {
+    min-width: 36px;
+    padding: 8px 6px;
+  }
+  .ActionLabel {
+    clip: rect(0 0 0 0);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+  .PlatformChip {
+    padding-inline: 4px;
+  }
+  .PlatformChip .MuiChip-icon {
+    margin: 0;
+  }
+  .PlatformChip .MuiChip-label {
+    clip: rect(0 0 0 0);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+}
+
+/* MUI Divider, vertical */
+hr.Divider { border-style: solid; border-width: 0; border-inline-end-width: thin; flex-shrink: 0; margin: 0; }
+.HistoryIcon .mui-icon { font-size: inherit; }
+
+
+/* ── Page: header over canvas + panel ──────────────────────────────────── */
+.Page { display: flex; flex-direction: column; height: 100vh; }
+.Body { display: flex; flex: 1; min-height: 0; }
+.Canvas {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Steps: today's default node, a pill with its type's icon and title */
+.Edges { height: 100%; inset: 0; pointer-events: none; position: absolute; width: 100%; }
+.Edges path { fill: none; stroke: var(--text-disabled); stroke-width: 1.5; }
+.Edges path.is-new { stroke: var(--primary-main); }
+.Node {
+  align-items: center;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-main);
+  border-radius: 24px;
+  color: var(--text-primary);
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px 0 10px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: opacity 160ms, box-shadow 160ms;
+  white-space: nowrap;
+}
+.Node .mui-icon { color: var(--text-secondary); font-size: 22px; }
+.Node::before, .Node::after {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--text-secondary);
+  border-radius: 50%;
+  content: "";
+  height: 8px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 8px;
+}
+.Node::before { top: -5px; }
+.Node::after { bottom: -5px; }
+.Node.is-start::before { display: none; }
+.NodeStart {
+  background: var(--success-main);
+  border-radius: 3px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  left: 50%;
+  letter-spacing: .5px;
+  padding: 1px 6px;
+  position: absolute;
+  top: -22px;
+  transform: translateX(-50%);
+}
+.Node.is-gone { opacity: 0; pointer-events: none; }
+.Node.is-flash { box-shadow: 0 0 0 3px var(--primary-soft), 0 0 0 1px var(--primary-main); }
+
+/* Zoom controls and minimap, bottom left */
+.Controls {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  inset-inline-start: 12px;
+  position: absolute;
+}
+.Controls span { align-items: center; color: var(--text-primary); display: flex; height: 26px; justify-content: center; width: 26px; }
+.Controls span + span { border-top: 1px solid var(--border-main); }
+.Controls .mui-icon { font-size: 16px; }
+.Minimap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  bottom: 12px;
+  height: 110px;
+  inset-inline-start: 52px;
+  position: absolute;
+  width: 160px;
+}
+
+/* The toolbar, bottom centre of the canvas */
+.Toolbar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  bottom: 0;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+}
+.Toolbar span {
+  align-items: center;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  font-weight: 600;
+  gap: 2px;
+  letter-spacing: .3px;
+  padding: 8px 16px;
+  text-transform: uppercase;
+}
+.Toolbar span + span { border-inline-start: 1px solid var(--border-subtle); }
+.Toolbar .mui-icon { color: var(--text-primary); font-size: 20px; }
+
+/* The node panel's tab (NodePanelTab) and the panel (FlowDrawer) */
+.TabAnchor { flex: none; position: relative; width: 0; z-index: 10; }
+.PanelTab {
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-inline-end: 0;
+  border-radius: 8px 0 0 8px;
+  box-shadow: var(--shadow-card);
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  inset-inline-end: 0;
+  padding: 6px 0 10px;
+  position: absolute;
+  top: 16px;
+  width: 24px;
+}
+[dir="rtl"] .PanelTab { border-radius: 0 8px 8px 0; }
+.PanelTab .mui-icon { font-size: 20px; }
+.PanelTab span { font-size: 11px; font-weight: 600; transform: rotate(180deg); writing-mode: vertical-rl; }
+.Panel {
+  background: var(--bg-surface);
+  border-inline-start: 1px solid var(--border-main);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  overflow: hidden;
+  width: min(360px, 100vw);
+}
+.Panel.is-folded { display: none; }
+.PanelHead { align-items: center; display: flex; height: 65px; padding: 0 24px; }
+.PanelHead h2 { flex: 1; font-size: 22px; font-weight: 600; }
+.PanelHead .mui-icon { color: var(--text-secondary); }
+.PanelBody { overflow: hidden; padding: 8px 24px; }
+.PanelGroup { align-items: center; display: flex; font-size: 18px; font-weight: 600; justify-content: space-between; padding: 12px 0; }
+.PanelItem {
+  align-items: center;
+  background: var(--bg-subtle);
+  border-radius: 24px;
+  display: flex;
+  font-size: 15px;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+}
+.PanelItem .mui-icon { color: var(--text-secondary); }
+
+/* ── Undo, redo and history: the pieces every option reuses ────────────── */
+/* The history list (the Popover in FlowUndoHistory.tsx), opened from whatever an option uses as its trigger */
+.HistoryPaper {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--shadow-popover);
+  color: var(--text-primary);
+  max-width: calc(100vw - 32px);
+  position: fixed;
+  width: 340px;
+  z-index: 1300;
+}
+.HistoryEsc { flex: none; white-space: nowrap; }
+.HistoryRow { cursor: pointer; list-style: none; }
+.HistoryRow:hover { background: var(--bg-subtle); }
+.HistoryRow:focus-visible { outline: 2px solid var(--primary-main); outline-offset: -2px; }
+.HistoryList { margin: 0; }
+
+/* MUI Tooltip */
+.Tip {
+  background: rgba(97, 97, 97, .92);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  max-width: 300px;
+  padding: 4px 8px;
+  pointer-events: none;
+  position: fixed;
+  z-index: 1500;
+}
+
+/* "Saved" snackbar after Save (the app's success snack) */
+.Snack {
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--success-main);
+  border-radius: 8px;
+  bottom: 72px;
+  box-shadow: var(--shadow-popover);
+  color: var(--text-primary);
+  display: flex;
+  gap: 8px;
+  left: 50%;
+  padding: 10px 16px;
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 1400;
+}
+.Snack .mui-icon { color: var(--success-main); font-size: 20px; }
+
+/* A phone: the panel starts folded (useNodePanel), the toolbar keeps its icons */
+@media (max-width: 899px) {
+  .Panel { display: none; }
+  .Panel.is-open-narrow { display: flex; position: absolute; inset-inline-end: 0; top: 65px; bottom: 0; z-index: 20; }
+}
+@media (max-width: 560px) {
+  .Toolbar span { padding: 8px 10px; font-size: 10px; }
+  .Minimap { display: none; }
+}

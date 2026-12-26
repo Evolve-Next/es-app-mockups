@@ -1,0 +1,515 @@
+/* New Year · Variant C · Midnight Clock & Countdown
+   Scoped strictly under .ny-c-*.
+   Colours: midnight navy, champagne gold, warm ivory, and EasySocial brand cyan accent. */
+
+@keyframes ny-c-starlight {
+  0%, 100% {
+    opacity: var(--bo, 0.25);
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: calc(var(--bo, 0.25) * 1.9);
+    transform: scale(1.15);
+  }
+}
+
+@keyframes ny-c-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ny-c-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ny-c-twinkle {
+  0%, 42%, 100% {
+    opacity: 0.95;
+  }
+  58% {
+    opacity: 0.38;
+  }
+  74% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes ny-c-halo {
+  0%, 42%, 100% {
+    opacity: 0.85;
+  }
+  58% {
+    opacity: 0.16;
+  }
+  74% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes ny-c-sway {
+  from {
+    transform: rotate(-3.2deg);
+  }
+  to {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes ny-c-greet-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ny-c-greet-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+/* ── Public Login: Hero Area (>= 900px) ────────────────────────────────── */
+.ny-c-hero {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .ny-c-hero {
+    display: block;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+  }
+}
+
+.ny-c-wash {
+  background:
+    radial-gradient(circle at 80% 24%, rgba(18, 176, 238, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 76% 20%, rgba(243, 210, 122, 0.12) 0%, transparent 42%),
+    linear-gradient(
+      180deg,
+      rgba(9, 18, 36, 0.62) 0%,
+      rgba(13, 27, 52, 0.24) 48%,
+      rgba(9, 18, 36, 0.44) 100%
+    );
+  inset: 0;
+  position: absolute;
+}
+
+.ny-c-dial-wrap {
+  height: clamp(180px, 20vw, 250px);
+  opacity: 0.68;
+  position: absolute;
+  right: clamp(28px, 3.6vw, 52px);
+  top: clamp(24px, 4.5vh, 48px);
+  width: clamp(180px, 20vw, 250px);
+}
+
+.ny-c-dial-svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.ny-c-orbit-ring {
+  animation: ny-c-orbit 120s linear infinite;
+  transform-origin: 200px 200px;
+}
+
+.ny-c-second-hand {
+  animation: ny-c-sweep 60s linear infinite;
+  transform-origin: 200px 200px;
+}
+
+.ny-c-starlight {
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+}
+
+.ny-c-speck {
+  animation: ny-c-starlight var(--bd, 5s) ease-in-out var(--bdelay, 0s) infinite;
+  background: radial-gradient(circle, rgba(255, 249, 232, 0.95) 0%, rgba(243, 210, 122, 0.4) 60%, rgba(243, 210, 122, 0) 100%);
+  border-radius: 50%;
+  height: var(--bs, 3px);
+  left: var(--bx, 50%);
+  opacity: var(--bo, 0.35);
+  position: absolute;
+  top: var(--by, 20%);
+  width: var(--bs, 3px);
+}
+
+/* ── Public Login: Seam & Mobile Lights ────────────────────────────────── */
+.ny-c-seam {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .ny-c-seam {
+    bottom: 0;
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    right: var(--panel-edge, 475px);
+    top: 0;
+    width: 34px;
+    z-index: 5;
+  }
+}
+
+.ny-c-mobile-top {
+  height: 28px;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 6;
+}
+
+@media (min-width: 900px) {
+  .ny-c-mobile-top {
+    display: none;
+  }
+}
+
+.ny-c-lights {
+  overflow: visible;
+  pointer-events: none;
+  position: relative;
+}
+
+.ny-c-lights svg {
+  display: block;
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+}
+
+.ny-c-wire {
+  fill: none;
+  stroke: #9b8247;
+  stroke-linecap: round;
+  stroke-width: 1.1;
+}
+
+.ny-c-lights--on-light .ny-c-wire {
+  stroke: #a69262;
+  stroke-width: 1;
+}
+
+[data-theme="dark"] .ny-c-lights--on-light .ny-c-wire {
+  stroke: #c7b079;
+}
+
+.ny-c-star-bulb {
+  animation: ny-c-twinkle var(--tw, 3s) ease-in-out var(--td, 0s) infinite;
+}
+
+.ny-c-bulb-halo {
+  animation: ny-c-halo var(--tw, 3s) ease-in-out var(--td, 0s) infinite;
+  mix-blend-mode: screen;
+}
+
+.ny-c-lights--on-light .ny-c-bulb-halo {
+  mix-blend-mode: normal;
+  opacity: 0.45;
+}
+
+[data-theme="dark"] .ny-c-lights--on-light .ny-c-bulb-halo {
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+/* ── Header: Pocket-Watch Chronometer (>= 900px) ───────────────────────── */
+.ny-c-header-watch {
+  align-self: stretch;
+  display: inline-flex;
+  justify-content: center;
+  pointer-events: none;
+  position: relative;
+  width: 28px;
+}
+
+.ny-c-watch-pendulum {
+  align-items: center;
+  animation: ny-c-sway 5s ease-in-out -1.5s infinite alternate;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 50% 0;
+}
+
+.ny-c-watch-chain {
+  background: linear-gradient(180deg, rgba(196, 154, 62, 0.25), #c49a3e);
+  display: block;
+  height: 10px;
+  width: 1.5px;
+}
+
+.ny-c-watch-svg {
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(11, 21, 40, 0.22));
+  height: 30px;
+  width: 26px;
+}
+
+[data-theme="dark"] .ny-c-watch-svg {
+  filter: drop-shadow(0 0 6px rgba(243, 210, 122, 0.35));
+}
+
+/* ── Header: Bottom Garland (>= 820px) ─────────────────────────────────── */
+.ny-c-header-lights {
+  height: 16px;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+/* ── Dashboard Greeting Banner (Engage & Emerge) ───────────────────────── */
+.ny-c-greeting {
+  align-items: center;
+  animation: ny-c-greet-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  background: linear-gradient(104deg, #0b1528 0%, #122240 52%, #183159 85%, #163b64 100%);
+  border-radius: 12px;
+  box-shadow:
+    0 4px 16px rgba(11, 21, 40, 0.2),
+    inset 0 0 0 1px rgba(243, 210, 122, 0.28);
+  color: var(--static-white);
+  display: flex;
+  gap: 10px 12px;
+  isolation: isolate;
+  min-height: 48px;
+  overflow: hidden;
+  padding: 9px 50px 9px 14px;
+  position: relative;
+}
+
+[data-theme="dark"] .ny-c-greeting {
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(243, 210, 122, 0.32);
+}
+
+.ny-c-greeting::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(18, 176, 238, 0.65) 20%,
+    rgba(243, 210, 122, 0.92) 50%,
+    rgba(18, 176, 238, 0.65) 80%,
+    transparent
+  );
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 1;
+}
+
+.ny-c-greeting.ny-c-leaving {
+  animation: ny-c-greet-out 0.2s ease-in forwards;
+}
+
+.ny-c-greeting-clock {
+  flex: none;
+  height: 30px;
+  position: relative;
+  width: 30px;
+  z-index: 1;
+}
+
+.ny-c-greeting-sec {
+  animation: ny-c-sweep 60s linear infinite;
+  transform-origin: 16px 16px;
+}
+
+.ny-c-greeting-copy {
+  align-items: center;
+  display: flex;
+  flex: 1 1 240px;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.ny-c-greeting-text {
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.ny-c-greeting-text b {
+  color: #f6dc8d;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .ny-c-greeting-text {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 599px) {
+  .ny-c-greeting {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 44px 9px 12px;
+  }
+  .ny-c-greeting-clock {
+    height: 24px;
+    margin-top: 2px;
+    width: 24px;
+  }
+  .ny-c-greeting-text {
+    font-size: 13px;
+    line-height: 1.32;
+  }
+  .ny-c-countdown {
+    font-size: 11.5px;
+    padding: 2px 8px;
+  }
+}
+
+.ny-c-countdown {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243, 210, 122, 0.36);
+  border-radius: 999px;
+  color: #fff5d6;
+  display: inline-flex;
+  flex: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  gap: 6px;
+  letter-spacing: 0.03em;
+  padding: 3px 10px;
+  position: relative;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.ny-c-countdown-dot {
+  background: #4cc9f7;
+  border-radius: 50%;
+  height: 6px;
+  width: 6px;
+}
+
+.ny-c-greeting-motif {
+  height: 120px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.75) 35%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.75) 35%, #000 100%);
+  opacity: 0.32;
+  pointer-events: none;
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 190px;
+  z-index: 0;
+}
+
+@media (max-width: 720px) {
+  .ny-c-greeting-motif {
+    opacity: 0.15;
+    right: -8px;
+  }
+}
+
+.ny-c-greeting-close {
+  align-items: center;
+  background: rgba(9, 18, 36, 0.45);
+  border: 1px solid rgba(243, 210, 122, 0.28);
+  border-radius: 50%;
+  color: var(--static-white);
+  cursor: pointer;
+  display: inline-flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  width: 28px;
+  z-index: 2;
+}
+
+.ny-c-greeting-close::after {
+  content: "";
+  inset: -6px;
+  position: absolute;
+}
+
+.ny-c-greeting-close:hover {
+  background: rgba(9, 18, 36, 0.75);
+  border-color: rgba(243, 210, 122, 0.6);
+}
+
+.ny-c-greeting-close:focus-visible {
+  outline: 2px solid #f6dc8d;
+  outline-offset: 2px;
+}
+
+.ny-c-greeting-close svg {
+  height: 16px;
+  width: 16px;
+}
+
+/* ── Reduced Motion (?motion=reduce OR prefers-reduced-motion) ─────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ny-c-starlight,
+  .ny-c-speck {
+    display: none;
+  }
+  .ny-c-orbit-ring,
+  .ny-c-second-hand,
+  .ny-c-star-bulb,
+  .ny-c-bulb-halo,
+  .ny-c-watch-pendulum,
+  .ny-c-greeting-sec,
+  .ny-c-greeting,
+  .ny-c-greeting.ny-c-leaving {
+    animation: none;
+    animation-play-state: paused;
+  }
+}
+
+[data-motion="reduce"] .ny-c-starlight,
+[data-motion="reduce"] .ny-c-speck {
+  display: none;
+}
+
+[data-motion="reduce"] .ny-c-orbit-ring,
+[data-motion="reduce"] .ny-c-second-hand,
+[data-motion="reduce"] .ny-c-star-bulb,
+[data-motion="reduce"] .ny-c-bulb-halo,
+[data-motion="reduce"] .ny-c-watch-pendulum,
+[data-motion="reduce"] .ny-c-greeting-sec,
+[data-motion="reduce"] .ny-c-greeting,
+[data-motion="reduce"] .ny-c-greeting.ny-c-leaving {
+  animation: none;
+  animation-play-state: paused;
+}
