@@ -1,0 +1,87 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    3s loop: ring is drawn (0-0.8s), check is drawn (0.65-1.1s) and pops, the mark holds,
+    then both strokes are wiped away in drawing order (2.25-2.85s) before the next pass.
+    Without CSS (or with reduced motion) the presentation attributes alone render the static icon.svg.
+    Every animation shares the 3s duration, so the timelines stay in sync on every iteration.
+  -->
+  <style>
+    /* Ring centreline length ~ 997.2: dash 998, gap 1000; offset 999 hides it before the start, -999 after the end */
+    .esl-ring {
+      stroke-dasharray: 998 1000;
+      animation: esl-ring-loop 3s linear infinite;
+    }
+
+    /* Check centreline length ~ 259.9: dash 261, gap 263; offset 262 hides it before the start, -262 after the end */
+    .esl-check-stroke {
+      stroke-dasharray: 261 263;
+      animation:
+        esl-check-draw-loop 3s linear infinite,
+        esl-check-stroke-loop 3s linear infinite;
+    }
+
+    /* While the mark rests, the round-capped stroke is swapped for the exact filled check */
+    .esl-check-fill {
+      animation: esl-check-fill-loop 3s linear infinite;
+    }
+
+    .esl-check {
+      transform-origin: 268px 275px;
+      animation: esl-check-pop-loop 3s linear infinite;
+    }
+
+    @keyframes esl-ring-loop {
+      0% { stroke-dashoffset: 999; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+      26.667%, 75% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+      90%, 100% { stroke-dashoffset: -999; }
+    }
+
+    @keyframes esl-check-draw-loop {
+      0%, 21.667% { stroke-dashoffset: 262; animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1); }
+      36.667%, 80% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+      95%, 100% { stroke-dashoffset: -262; }
+    }
+
+    @keyframes esl-check-stroke-loop {
+      0%, 36.667% { opacity: 1; }
+      36.7%, 79.967% { opacity: 0; }
+      80%, 100% { opacity: 1; }
+    }
+
+    @keyframes esl-check-fill-loop {
+      0%, 36.667% { opacity: 0; }
+      36.7%, 79.967% { opacity: 1; }
+      80%, 100% { opacity: 0; }
+    }
+
+    @keyframes esl-check-pop-loop {
+      0%, 36.667% { transform: scale(1); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
+      41.567% { transform: scale(1.12); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+      46.467% { transform: scale(0.97); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+      50.667%, 100% { transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .esl-ring,
+      .esl-check,
+      .esl-check-stroke,
+      .esl-check-fill {
+        animation: none;
+      }
+    }
+  </style>
+
+  <path class="esl-ring"
+    d="M395.252 83.696A221.538 221.538 0 1 0 395.252 428.304"
+    stroke="#12B0EE" stroke-width="68.923" stroke-linecap="round" />
+
+  <g class="esl-check">
+    <path class="esl-check-stroke" opacity="0"
+      d="M175.186 288.948L227.203 339.7L361.396 209.082"
+      stroke="#12B0EE" stroke-width="68.923" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="esl-check-fill"
+      fill-rule="evenodd" clip-rule="evenodd"
+      d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z"
+      fill="#12B0EE" />
+  </g>
+</svg>

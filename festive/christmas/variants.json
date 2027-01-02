@@ -1,0 +1,38 @@
+[
+  {
+    "id": "a",
+    "title": "First snow",
+    "summary": "Soft three-depth snowfall over the hero with warm fairy lights down the seam and under the header, a swaying glass bauble, and a pine-green greeting that gets a short snow flurry.",
+    "model": "Claude Opus 5.5"
+  },
+  {
+    "id": "b",
+    "title": "Evergreen keepsakes",
+    "summary": "A restrained wreath, berry bauble and warm light wire frame the app with a seasonal keepsake greeting.",
+    "model": "GPT 6 Luna"
+  },
+  {
+    "id": "c",
+    "title": "Paper-Cut Winter Village",
+    "summary": "Layered Scandinavian paper-cut winter village silhouette, gentle snowfall and warm fairy wire on login; faceted Nordic paper star, micro-lights and a winter chalet greeting card in the app.",
+    "model": "Gemini 4 Hydrogen"
+  },
+  {
+    "id": "d",
+    "title": "Holiday post",
+    "summary": "The season as something you send: a postmarked evergreen stamp on the hero, baker's twine with a bow and kraft gift tag down the seam, cards pegged on a line under the header, and a greeting that arrives as a wax-sealed letter.",
+    "model": "Claude Fable 5.2"
+  },
+  {
+    "id": "e",
+    "title": "Northern lights",
+    "summary": "The screen looks up at a winter sky: slow aurora curtains and starlight over the hero, a fir drawn as a constellation, a thread of stars along the seam, one gold star and an aurora hairline in the header, and a night-sky greeting card.",
+    "model": "Claude Sonnet 5.5"
+  },
+  {
+    "id": "f",
+    "title": "The lit window",
+    "summary": "One warm illustrated scene: an arched window at dusk with a small tree, a brass candle and cocoa, dried orange and fir in the header, and a paper greeting with a serif voice.",
+    "model": "OpenCode Big Pickle"
+  }
+]

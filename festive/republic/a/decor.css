@@ -1,0 +1,389 @@
+/* Republic Day · A · Fly-past. Everything is pointer-events:none except the greeting's close button.
+   Tricolour as abstract smoke colour only: saffron #FF9933, white (silver #C3CAD6 on light surfaces), India green
+   #138808; navy #000080 only as the greeting title accent in light mode. */
+
+/* ── Strand colours ────────────────────────────────────────────────────── */
+.rd-a-saffron {
+  --lag: 0.16s;
+  stroke: #ff9933;
+}
+
+.rd-a-white {
+  --lag: 0s;
+  stroke: #fff;
+}
+
+.rd-a-green {
+  --lag: 0.16s;
+  stroke: #138808;
+}
+
+.rd-a-on-light .rd-a-white {
+  stroke: #c3cad6;
+}
+
+[data-theme="dark"] .rd-a-on-light .rd-a-white {
+  stroke: #f4f6fa;
+}
+
+/* The green is deep; lift it a touch on dark surfaces so it doesn't vanish */
+[data-theme="dark"] .rd-a-on-light .rd-a-green {
+  stroke: #1fa316;
+}
+
+/* ── Public: the fly-past ──────────────────────────────────────────────── */
+.rd-a-hero {
+  --fly: cubic-bezier(0.42, 0.04, 0.58, 0.96);
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+/* A light shade at the top of the photo so the white smoke reads against bright walls */
+.rd-a-wash {
+  background: linear-gradient(180deg, rgba(14, 24, 44, 0.34) 0%, rgba(14, 24, 44, 0.1) 40%, rgba(14, 24, 44, 0) 62%);
+  inset: 0;
+  position: absolute;
+}
+
+.rd-a-sky {
+  left: 0;
+  overflow: visible;
+  position: absolute;
+  top: 0;
+}
+
+.rd-a-strand {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+}
+
+/* Settled state is the base; the flight is the keyframes' "from" */
+.rd-a-plume {
+  animation:
+    rd-a-draw 4.6s var(--fly) calc(0.2s + var(--lag)) both,
+    rd-a-plume-settle 3.6s ease-out calc(5s + var(--lag)) both;
+  opacity: 0.16;
+  stroke-width: 34px;
+}
+
+.rd-a-core {
+  animation:
+    rd-a-draw 4.6s var(--fly) calc(0.2s + var(--lag)) both,
+    rd-a-core-settle 3.6s ease-out calc(5s + var(--lag)) both;
+  opacity: 0.2;
+  stroke-width: 9px;
+}
+
+.rd-a-jet {
+  animation: rd-a-fly 4.6s var(--fly) calc(0.2s + var(--lag)) both;
+  filter: drop-shadow(0 1px 1.5px rgba(10, 16, 30, 0.45));
+  height: 16px;
+  left: 0;
+  offset-anchor: 50% 50%;
+  offset-distance: 100%;
+  offset-rotate: auto;
+  position: absolute;
+  top: 0;
+  width: 28px;
+}
+
+.rd-a-jet svg {
+  display: block;
+}
+
+/* ── Braided smoke (seam, mobile top, header) ──────────────────────────── */
+.rd-a-braid {
+  pointer-events: none;
+  position: absolute;
+}
+
+.rd-a-braid svg {
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+}
+
+.rd-a-thread {
+  animation: rd-a-draw 2s cubic-bezier(0.3, 0.6, 0.3, 1) calc(0.3s + var(--lag) * 2) both;
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+}
+
+.rd-a-seam {
+  display: none;
+}
+
+.rd-a-mobile {
+  height: 16px;
+  left: 0;
+  right: 0;
+  top: 4px;
+  z-index: 6;
+}
+
+@media (min-width: 900px) {
+  .rd-a-seam {
+    bottom: 0;
+    display: block;
+    filter: drop-shadow(0 0 3px rgba(10, 16, 30, 0.35));
+    right: var(--panel-edge, 475px);
+    top: 0;
+    width: 20px;
+    z-index: 5;
+  }
+
+  .rd-a-mobile {
+    display: none;
+  }
+}
+
+.rd-a-header {
+  height: 12px;
+  left: 0;
+  right: 0;
+  top: 1px;
+}
+
+/* ── Header: fly-past mark ─────────────────────────────────────────────── */
+.rd-a-mark {
+  display: flex;
+  flex: none;
+  height: 28px;
+  pointer-events: none;
+  width: 28px;
+}
+
+.rd-a-mark svg,
+.rd-a-g-icon svg {
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.rd-a-mk {
+  animation: rd-a-draw 1.4s cubic-bezier(0.3, 0.6, 0.3, 1) calc(0.4s + var(--lag) * 2) both;
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-width: 2.8;
+}
+
+.rd-a-mk-jet {
+  animation: rd-a-fade 0.5s ease-out 1.5s both;
+  fill: #5d6b82;
+}
+
+[data-theme="dark"] .rd-a-mk-jet {
+  fill: #e8ecf2;
+}
+
+/* ── Greeting ──────────────────────────────────────────────────────────── */
+.rd-a-greeting {
+  align-items: center;
+  animation: rd-a-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+  background:
+    radial-gradient(40% 140% at 100% 0%, rgba(255, 153, 51, 0.12), rgba(255, 153, 51, 0) 70%),
+    radial-gradient(40% 140% at 100% 100%, rgba(19, 136, 8, 0.1), rgba(19, 136, 8, 0) 70%),
+    var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  color: var(--text-secondary);
+  display: flex;
+  gap: 12px;
+  isolation: isolate;
+  min-height: 52px;
+  overflow: hidden;
+  padding: 11px 56px 11px 16px;
+  position: relative;
+}
+
+.rd-a-greeting.rd-a-leaving {
+  animation: rd-a-out 0.22s ease-in forwards;
+}
+
+.rd-a-g-icon {
+  display: flex;
+  flex: none;
+  height: 30px;
+  position: relative;
+  width: 30px;
+  z-index: 1;
+}
+
+.rd-a-g-text {
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  margin: 0;
+  position: relative;
+  text-wrap: pretty;
+  z-index: 1;
+}
+
+.rd-a-g-text b {
+  color: #000080;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .rd-a-g-text b {
+  color: var(--text-primary);
+}
+
+@media (min-width: 900px) {
+  .rd-a-g-text {
+    font-size: 15px;
+  }
+}
+
+/* Three soft trails sweeping up the right edge */
+.rd-a-g-motif {
+  bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 260px;
+  z-index: 0;
+}
+
+.rd-a-g-motif svg {
+  filter: blur(1.2px);
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.rd-a-gm {
+  animation: rd-a-draw 1.8s cubic-bezier(0.3, 0.6, 0.3, 1) calc(0.7s + var(--lag) * 2) both;
+  fill: none;
+  opacity: 0.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+@media (max-width: 599px) {
+  /* Phone: the mark gives its width to the copy, keeping the card under ~110px */
+  .rd-a-greeting {
+    padding: 10px 44px 10px 14px;
+  }
+
+  .rd-a-g-icon {
+    display: none;
+  }
+
+  .rd-a-g-text {
+    line-height: 1.35;
+  }
+
+  .rd-a-g-close {
+    right: 8px;
+  }
+
+  .rd-a-g-motif {
+    opacity: 0.6;
+    width: 140px;
+  }
+}
+
+.rd-a-g-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background 0.15s;
+  width: 28px;
+  z-index: 2;
+}
+
+/* 40×40 hit area around the 28px disc */
+.rd-a-g-close::after {
+  content: "";
+  inset: -6px;
+  position: absolute;
+}
+
+.rd-a-g-close:hover {
+  background: var(--bg-subtle);
+}
+
+.rd-a-g-close:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 2px;
+}
+
+/* ── Reduced motion, and a resize after the fly-past: the settled state, no motion ── */
+.rd-a-still,
+.rd-a-still *,
+.rd-a-played .rd-a-strand {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────────────── */
+@keyframes rd-a-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes rd-a-fly {
+  from {
+    offset-distance: 0%;
+  }
+}
+
+@keyframes rd-a-plume-settle {
+  from {
+    opacity: 0.55;
+    stroke-width: 12px;
+  }
+}
+
+@keyframes rd-a-core-settle {
+  from {
+    opacity: 0.9;
+    stroke-width: 3.5px;
+  }
+}
+
+@keyframes rd-a-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rd-a-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes rd-a-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

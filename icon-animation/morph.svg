@@ -1,0 +1,52 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    "Typing... delivered." 3.2s SMIL loop, every animation shares the 3.2s duration.
+    0-6%    rest on the exact icon.svg mark.
+    6-19%   the check melts into three typing dots, the ring closes its gap and a tail grows:
+            the mark becomes a chat bubble (scaled to 0.86 so the tail stays in the box; the ring
+            stroke grows to 68.923/.86 so it keeps the logo's on-screen weight). The melt is two
+            clean steps: 6-12% each arm retracts along its own line toward its tip, leaving a
+            dotted check (left dot, elbow dot, right-tip dot); 12-19% those round dots glide into
+            a row. Dots are 72 units (~62 on screen), centred 104 apart, hop 32.
+    19-45%  the dots hop in a typing wave.
+    46-60%  the gap re-opens, the tail tucks back into the ring; the dots retrace the melt
+            (row -> dotted check by 51%), then the arms grow back along their own lines from
+            the tips into the elbow, with a small overshoot.
+    60-100% rest. Static paths (.esm-static) are shown only while resting; the stroked morph
+            layer (.esm-morph) is hidden by default, so without SMIL it renders icon.svg.
+    Reduced motion: CSS hides the morph layer and forces the static mark visible.
+  -->
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .esm-morph { display: none; }
+      .esm-static { visibility: visible !important; }
+    }
+  </style>
+
+  <g class="esm-static">
+    <animate attributeName="visibility" dur="3.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.06;.6" values="visible;hidden;visible"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" fill="#12B0EE" d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" fill="#12B0EE" d="M256 68.9231C152.68 68.9231 68.9231 152.68 68.9231 256C68.9231 359.32 152.68 443.077 256 443.077C300.584 443.077 341.442 427.524 373.58 401.518C388.375 389.546 410.074 391.834 422.047 406.63C434.019 421.425 431.731 443.125 416.935 455.097C372.976 490.669 316.932 512 256 512C114.615 512 0 397.385 0 256C0 114.615 114.615 0 256 0C316.932 0 372.976 21.3311 416.935 56.903C431.731 68.8754 434.019 90.5749 422.047 105.37C410.074 120.166 388.375 122.454 373.58 110.482C341.442 84.4757 300.584 68.9231 256 68.9231Z"/>
+  </g>
+
+  <g class="esm-morph" visibility="hidden" transform="translate(256 256)">
+    <animate attributeName="visibility" dur="3.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.06;.6" values="hidden;visible;hidden"/>
+    <g>
+      <animateTransform type="scale" attributeName="transform" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.06;0.19;0.46;0.58;1" keySplines="0 0 1 1;.6 0 .3 1;0 0 1 1;.5 0 .2 1;0 0 1 1" values="1;1;.86;.86;1;1"/>
+      <g transform="translate(-256 -256)" stroke="#12B0EE" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="#12B0EE" stroke-width="16" d="M173 461.4L106.7 427.7L64.1 366.8Z">
+          <animate attributeName="d" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.08;0.19;0.45;0.53;1" keySplines="0 0 1 1;.3 0 .2 1;0 0 1 1;.6 0 .8 .6;0 0 1 1" values="M173 461.4L106.7 427.7L64.1 366.8Z;M173 461.4L106.7 427.7L64.1 366.8Z;M173 461.4L34 494L64.1 366.8Z;M173 461.4L34 494L64.1 366.8Z;M173 461.4L106.7 427.7L64.1 366.8Z;M173 461.4L106.7 427.7L64.1 366.8Z"/>
+        </path>
+        <path stroke-width="68.923" pathLength="360" stroke-dasharray="258 400" stroke-dashoffset="-51" d="M477.5385 256A221 221 0 1 1 34.4615 256A221 221 0 1 1 477.5385 256">
+          <animate attributeName="stroke-width" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.06;0.19;0.46;0.58;1" keySplines="0 0 1 1;.6 0 .3 1;0 0 1 1;.5 0 .2 1;0 0 1 1" values="68.923;68.923;80.143;80.143;68.923;68.923"/>
+          <animate attributeName="stroke-dasharray" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.06;0.18;0.46;0.56;1" keySplines="0 0 1 1;.6 0 .3 1;0 0 1 1;.5 0 .2 1;0 0 1 1" values="258 400;258 400;360 400;360 400;258 400;258 400"/>
+          <animate attributeName="stroke-dashoffset" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.06;0.18;0.46;0.56;1" keySplines="0 0 1 1;.6 0 .3 1;0 0 1 1;.5 0 .2 1;0 0 1 1" values="-51;-51;0;0;-51;-51"/>
+        </path>
+        <path stroke-width="68.92" d="M175.2 288.9L227.2 339.7M227.2 339.7L227.2 339.7M227.2 339.7L361.4 209.1">
+          <animate attributeName="d" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.06;.12;.19;.21;.23;.25;.27;.29;.31;.33;.35;.37;.39;.41;.43;.45;.47;.51;.56;.6;1" keySplines="0 0 1 1;.55 0 .45 1;.45 0 .25 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;.45 0 .55 1;.5 0 .2 1;.4 0 .4 1;0 0 1 1" values="M175.2 288.9L227.2 339.7M227.2 339.7L227.2 339.7M227.2 339.7L361.4 209.1;M175.2 288.9L227.2 339.7M227.2 339.7L227.2 339.7M227.2 339.7L361.4 209.1;M162.8 276.8L162.8 276.8M227.2 339.7L227.2 339.7M361.4 209.1L361.4 209.1;M152 256L152 256M256 256L256 256M360 256L360 256;M152 239.6L152 239.6M256 256L256 256M360 256L360 256;M152 224L152 224M256 256L256 256M360 256L360 256;M152 230L152 230M256 252.8L256 252.8M360 256L360 256;M152 249.2L152 249.2M256 234.6L256 234.6M360 256L360 256;M152 256L152 256M256 224L256 224M360 256L360 256;M152 256L152 256M256 234.6L256 234.6M360 249.2L360 249.2;M152 256L152 256M256 252.8L256 252.8M360 230L360 230;M152 256L152 256M256 256L256 256M360 224L360 224;M152 256L152 256M256 256L256 256M360 239.6L360 239.6;M152 256L152 256M256 256L256 256M360 255.2L360 255.2;M152 256L152 256M256 256L256 256M360 256L360 256;M152 256L152 256M256 256L256 256M360 256L360 256;M152 256L152 256M256 256L256 256M360 256L360 256;M152 256L152 256M256 256L256 256M360 256L360 256;M162.8 276.8L162.8 276.8M227.2 339.7L227.2 339.7M361.4 209.1L361.4 209.1;M171.5 285.4L227.2 339.7M227.2 339.7L227.2 339.7M227.2 339.7L370.8 199.9;M175.2 288.9L227.2 339.7M227.2 339.7L227.2 339.7M227.2 339.7L361.4 209.1;M175.2 288.9L227.2 339.7M227.2 339.7L227.2 339.7M227.2 339.7L361.4 209.1"/>
+          <animate attributeName="stroke-width" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.06;0.19;0.47;0.56;1" keySplines="0 0 1 1;.6 0 .3 1;0 0 1 1;.2 .7 .3 1;0 0 1 1" values="68.92;68.92;72;72;68.92;68.92"/>
+        </path>
+      </g>
+    </g>
+  </g>
+</svg>

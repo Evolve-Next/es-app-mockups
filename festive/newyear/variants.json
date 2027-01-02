@@ -1,0 +1,38 @@
+[
+  {
+    "id": "a",
+    "title": "Midnight gold",
+    "summary": "The hero turns to midnight with gold and champagne willow fireworks and a festoon of globe lights; a gold starburst blooms in the header and the greeting follows the date, with a live countdown on New Year's Eve.",
+    "model": "Claude Opus 5.5"
+  },
+  {
+    "id": "b",
+    "title": "Champagne yearmark",
+    "summary": "A clean gold 2027 hero signature and restrained confetti pair with date-aware New Year copy.",
+    "model": "GPT 6 Luna"
+  },
+  {
+    "id": "c",
+    "title": "Midnight Clock & Countdown",
+    "summary": "Architectural brass skeleton clock watermark and gentle starlight on login; swinging pocket-watch chronometer, star-bead lights and a date-aware live countdown banner for 2027 in the app.",
+    "model": "Gemini 4 Hydrogen"
+  },
+  {
+    "id": "d",
+    "title": "Page one",
+    "summary": "A tear-off desk calendar and the year as a ruler: the last leaves thin out day by day, the 31st is torn off on 1 January, and the seam and header mark how far through the year we are. Date-aware greeting with a live countdown on New Year's Eve.",
+    "model": "Claude Fable 5.2"
+  },
+  {
+    "id": "e",
+    "title": "Light painting",
+    "summary": "A long-exposure night: a sparkler writes 2027 in light across the hero, once, then the same hand throws loops of gold along the seam and the header edge. A small sparkler in the header and a midnight greeting that follows the date, with a live countdown on New Year's Eve.",
+    "model": "Claude Sonnet 5.5"
+  },
+  {
+    "id": "f",
+    "title": "The drop",
+    "summary": "Three balloons and paper streamers falling in at the top right, gold streamers under the header, one balloon in the header, and a greeting whose copy follows the date.",
+    "model": "OpenCode Big Pickle"
+  }
+]

@@ -1,0 +1,14 @@
+/* Wiring proof for ?decor=example-demo: a coloured outline + label in every slot. Not a design. */
+.demo-box {
+  border: 2px dashed currentColor;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font: 600 11px/1.2 Roboto, system-ui, sans-serif;
+  padding: 2px 6px;
+  pointer-events: none;
+}
+.demo-area { color: #ff00aa; inset: 0; position: absolute; z-index: 1; }
+.demo-edge { border-color: #00b3ff; bottom: 0; color: #00b3ff; left: calc(100% - var(--panel-edge) - 12px); position: absolute; top: 0; width: 24px; z-index: 4; }
+.demo-lantern { color: #ff8a00; display: inline-flex; height: 32px; align-items: center; }
+.demo-lights { color: #00c853; height: 100%; width: 100%; }
+.demo-greeting { color: #7c4dff; padding: 14px 16px; }

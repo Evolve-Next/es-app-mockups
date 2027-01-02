@@ -1,0 +1,113 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    "Stopwatch / instant response", 3.2s loop. The ring's upper tip is the push-button; the check is
+    the hands at 10:10, pivoting on the check's vertex (227.2, 339.7).
+      0-11%   press 1: the button dips back along the ring and springs out; the hands spring off the
+              vertex to the dial centre, shortening to fit inside the dial
+      7-44%   run: long hand laps twice, short hand once; a light-tint "elapsed" arc follows the short hand.
+              The pair must cross once (~39%), so the short hand runs in a light tint on top of the long
+              one (12-42%), back to #12B0EE before the stop
+      44-50%  press 2 at 44%: hands stop dead on 10:10 with a recoil wobble, the whole mark clicks (scale .97),
+              the elapsed arc is reeled in
+      48-57%  the hands drop back onto the vertex at full length
+      57.5-100% rest on the exact icon.svg
+    Moving layers are round-capped strokes (ring = dashed circle r221.5, hands = dashed lines) hidden by
+    presentation attributes, so without CSS or under prefers-reduced-motion only the icon.svg paths show.
+  -->
+  <style>
+    .ecs-a { animation: 3.2s infinite both; }
+    .ecs-s { animation-name: ecs-s; }
+    .ecs-m { animation-name: ecs-m; }
+    .ecs-k { animation-name: ecs-k; transform-origin: 256px 256px; transform-box: view-box; }
+    .ecs-r { animation-name: ecs-r; }
+    .ecs-e { animation-name: ecs-e; }
+    .ecs-p { animation-name: ecs-p; }
+    .ecs-ll { animation-name: ecs-ll; }
+    .ecs-hl { animation-name: ecs-hl, ecs-hc; }
+    .ecs-lr { animation-name: ecs-lr; }
+    .ecs-hr { animation-name: ecs-hr; }
+
+    @keyframes ecs-s { 0% { visibility: visible; } 0.5%, 57% { visibility: hidden; } 57.5%, 100% { visibility: visible; } }
+    @keyframes ecs-m { 0% { visibility: hidden; } 0.5%, 57% { visibility: visible; } 57.5%, 100% { visibility: hidden; } }
+    @keyframes ecs-k {
+      0%, 43.6% { transform: scale(1); }
+      44.4% { transform: scale(.97); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+      48%, 100% { transform: scale(1); }
+    }
+    /* push-button: the ring's upper end */
+    @keyframes ecs-r {
+      0%, 0.5%, 11.5%, 41% { stroke-dasharray: 997.15 2000; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+      3.5%, 44% { stroke-dasharray: 955 2000; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+      7%, 47% { stroke-dasharray: 1003 2000; animation-timing-function: ease-in-out; }
+      9.5%, 49.5% { stroke-dasharray: 995.5 2000; }
+      51.5%, 100% { stroke-dasharray: 997.15 2000; }
+    }
+    /* pivot glide + hand lengths share one curve so the tips travel in straight lines */
+    @keyframes ecs-p {
+      0%, 3.5% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.3, 1.35, .45, 1); }
+      11%, 48% { transform: translate(28.8px, -83.7px); animation-timing-function: cubic-bezier(.45, 0, .3, 1.2); }
+      56.5%, 100% { transform: translate(0, 0); }
+    }
+    @keyframes ecs-ll {
+      0%, 3.5% { stroke-dasharray: 184.35 400; animation-timing-function: cubic-bezier(.3, 1.35, .45, 1); }
+      11%, 48% { stroke-dasharray: 104 400; animation-timing-function: cubic-bezier(.45, 0, .3, 1.2); }
+      56.5%, 100% { stroke-dasharray: 184.35 400; }
+    }
+    @keyframes ecs-hl {
+      0%, 3.5% { stroke-dasharray: 69.75 400; animation-timing-function: cubic-bezier(.3, 1.35, .45, 1); }
+      11%, 48% { stroke-dasharray: 50 400; animation-timing-function: cubic-bezier(.45, 0, .3, 1.2); }
+      56.5%, 100% { stroke-dasharray: 69.75 400; }
+    }
+    @keyframes ecs-hc {
+      0%, 7%, 43.5%, 100% { stroke: #12B0EE; }
+      12%, 42% { stroke: #7ED3F4; }
+    }
+    @keyframes ecs-lr {
+      0%, 7% { transform: rotate(-44.226deg); animation-timing-function: cubic-bezier(.55, 0, 1, 1); }
+      44% { transform: rotate(675.774deg); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+      45.3% { transform: rotate(682.774deg); animation-timing-function: ease-in-out; }
+      46.7% { transform: rotate(673.274deg); animation-timing-function: ease-in-out; }
+      48%, 100% { transform: rotate(675.774deg); }
+    }
+    @keyframes ecs-hr {
+      0%, 7% { transform: rotate(-135.706deg); animation-timing-function: cubic-bezier(.55, 0, 1, 1); }
+      44% { transform: rotate(224.294deg); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+      45.3% { transform: rotate(227.794deg); animation-timing-function: ease-in-out; }
+      46.7% { transform: rotate(222.794deg); animation-timing-function: ease-in-out; }
+      48%, 100% { transform: rotate(224.294deg); }
+    }
+    /* elapsed arc tracks the short hand, then its tail chases its head round */
+    @keyframes ecs-e {
+      0%, 6.9% { opacity: 0; stroke-dasharray: 0 2000; stroke-dashoffset: 0; }
+      7% { opacity: 1; stroke-dasharray: 0 2000; animation-timing-function: cubic-bezier(.55, 0, 1, 1); }
+      44%, 46% { opacity: 1; stroke-dasharray: 1005.31 2000; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+      52.5% { opacity: 1; stroke-dasharray: 1005.31 2000; stroke-dashoffset: -1005.31; }
+      53%, 100% { opacity: 0; stroke-dasharray: 1005.31 2000; stroke-dashoffset: -1005.31; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ecs-a { animation: none; } }
+  </style>
+  <path class="ecs-a ecs-s" fill-rule="evenodd" clip-rule="evenodd"
+    d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z"
+    fill="#12B0EE" />
+  <path class="ecs-a ecs-s" fill-rule="evenodd" clip-rule="evenodd"
+    d="M256 68.9231C152.68 68.9231 68.9231 152.68 68.9231 256C68.9231 359.32 152.68 443.077 256 443.077C300.584 443.077 341.442 427.524 373.58 401.518C388.375 389.546 410.074 391.834 422.047 406.63C434.019 421.425 431.731 443.125 416.935 455.097C372.976 490.669 316.932 512 256 512C114.615 512 0 397.385 0 256C0 114.615 114.615 0 256 0C316.932 0 372.976 21.3311 416.935 56.903C431.731 68.8754 434.019 90.5749 422.047 105.37C410.074 120.166 388.375 122.454 373.58 110.482C341.442 84.4757 300.584 68.9231 256 68.9231Z"
+    fill="#12B0EE" />
+  <g class="ecs-a ecs-m" visibility="hidden" stroke-linecap="round">
+    <g class="ecs-a ecs-k">
+      <circle class="ecs-a ecs-e" cx="256" cy="256" r="160" stroke="#4FC4F2" stroke-width="24"
+        transform="rotate(-135.706 256 256)" stroke-dasharray="0 2000" opacity="0" />
+      <circle class="ecs-a ecs-r" cx="256" cy="256" r="221.538" stroke="#12B0EE" stroke-width="68.923"
+        transform="rotate(51.055 256 256)" stroke-dasharray="997.15 2000" />
+      <g transform="translate(227.203 339.6995)" stroke="#12B0EE" stroke-width="68.924">
+        <g class="ecs-a ecs-p">
+          <g class="ecs-a ecs-lr" transform="rotate(-44.226)">
+            <path class="ecs-a ecs-ll" d="M0 0H190" stroke-dasharray="184.35 400" />
+          </g>
+          <g class="ecs-a ecs-hr" transform="rotate(-135.706)">
+            <path class="ecs-a ecs-hl" d="M0 0H80" stroke-dasharray="69.75 400" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,469 @@
+/* Christmas · E · Northern lights. Everything is pointer-events:none except the greeting's close button.
+   Festival colours: night #0A1B2E, pine #174A37, aurora mint #7DE8B5 / teal #5FE3D0, rose edge #E5565F,
+   gold #F3C85C, snow #FFF6DC. Only transform and opacity animate. */
+
+/* Reduced motion (the stage's ?motion=reduce and the OS setting): everything holds still, nothing disappears */
+:root[data-motion="reduce"] [class*="xmas-e-"],
+:root[data-motion="reduce"] [class*="xmas-e-"] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="xmas-e-"],
+  [class*="xmas-e-"] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Public: hero sky ──────────────────────────────────────────────────── */
+.xmas-e-hero {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.xmas-e-wash {
+  background:
+    radial-gradient(60% 50% at 82% 4%, rgba(60, 200, 160, 0.16), rgba(60, 200, 160, 0) 70%),
+    linear-gradient(180deg, rgba(5, 16, 34, 0.74) 0%, rgba(5, 16, 34, 0.46) 38%, rgba(5, 16, 34, 0.12) 66%, rgba(5, 16, 34, 0) 82%);
+  inset: 0;
+  position: absolute;
+}
+
+.xmas-e-aurora {
+  height: 42%;
+  left: -8%;
+  mask-image: linear-gradient(180deg, #000 20%, transparent 100%);
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  position: absolute;
+  right: -8%;
+  top: 0;
+}
+
+.xmas-e-layer {
+  inset: 0;
+  position: absolute;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
+.xmas-e-layer svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.xmas-e-l1 { animation: xmas-e-drift-a 26s ease-in-out infinite alternate; }
+.xmas-e-l2 { animation: xmas-e-drift-b 33s ease-in-out -8s infinite alternate; }
+.xmas-e-l2 svg { opacity: 0.85; }
+.xmas-e-l3 { animation: xmas-e-drift-a 21s ease-in-out -13s infinite alternate; }
+.xmas-e-l3 svg { opacity: 0.3; }
+
+@keyframes xmas-e-drift-a {
+  from { opacity: 0.7; transform: translateX(-4%) scaleY(0.94); }
+  to { opacity: 1; transform: translateX(4%) scaleY(1.08); }
+}
+
+@keyframes xmas-e-drift-b {
+  from { opacity: 0.55; transform: translateX(5%) scaleY(1.05); }
+  to { opacity: 0.95; transform: translateX(-5%) scaleY(0.9); }
+}
+
+/* ── Stars ─────────────────────────────────────────────────────────────── */
+.xmas-e-stars {
+  inset: 0;
+  position: absolute;
+}
+
+.xmas-e-star {
+  animation: xmas-e-twinkle var(--t) ease-in-out var(--d) infinite;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 5px 1px rgba(255, 246, 220, 0.55);
+  height: var(--s);
+  left: var(--x);
+  opacity: var(--o);
+  position: absolute;
+  top: var(--y);
+  width: var(--s);
+}
+
+.xmas-e-sparkle {
+  animation: xmas-e-glint var(--t) ease-in-out var(--d) infinite;
+  display: block;
+  left: var(--x);
+  line-height: 0;
+  margin: -8px 0 0 -8px;
+  opacity: 0.9;
+  position: absolute;
+  top: var(--y);
+}
+
+.xmas-e-sparkle svg { filter: drop-shadow(0 0 4px rgba(255, 246, 220, 0.7)); }
+
+@keyframes xmas-e-twinkle {
+  0%, 100% { opacity: var(--o); }
+  50% { opacity: calc(var(--o) * 0.2); }
+}
+
+@keyframes xmas-e-glint {
+  0%, 100% { opacity: 0.95; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.55); }
+}
+
+/* One shooting star, mostly idle: it crosses in the first 5% of an 18s cycle */
+.xmas-e-shoot {
+  animation: xmas-e-shoot 18s linear 4s infinite;
+  background: linear-gradient(90deg, rgba(255, 246, 220, 0), rgba(255, 246, 220, 0.95));
+  border-radius: 2px;
+  height: 2px;
+  left: 18%;
+  opacity: 0;
+  position: absolute;
+  top: 9%;
+  transform: rotate(16deg);
+  width: 110px;
+}
+
+@keyframes xmas-e-shoot {
+  0% { opacity: 0; transform: translate(0, 0) rotate(16deg); }
+  1% { opacity: 1; }
+  5% { opacity: 0; transform: translate(340px, 98px) rotate(16deg); }
+  100% { opacity: 0; transform: translate(340px, 98px) rotate(16deg); }
+}
+
+/* ── Constellation tree ────────────────────────────────────────────────── */
+.xmas-e-tree {
+  position: absolute;
+  right: 8%;
+  top: 12%;
+  width: clamp(104px, 21%, 200px);
+}
+
+.xmas-e-tree svg { display: block; height: auto; overflow: visible; width: 100%; }
+
+.xmas-e-lines path {
+  stroke-width: 1.15;
+  vector-effect: non-scaling-stroke;
+}
+
+.xmas-e-lines { opacity: 0.8; }
+.xmas-e-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.xmas-e-draw1 { animation: xmas-e-draw 3.4s cubic-bezier(0.4, 0, 0.2, 1) 0.5s backwards; }
+.xmas-e-draw2 { animation: xmas-e-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) 3.2s backwards; opacity: 0.5; }
+
+@keyframes xmas-e-draw {
+  from { stroke-dashoffset: 1; }
+}
+
+.xmas-e-node {
+  animation: xmas-e-node var(--tt) ease-in-out var(--td) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes xmas-e-node {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.xmas-e-top {
+  animation: xmas-e-top 4.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes xmas-e-top {
+  0%, 100% { opacity: 1; transform: translate(100px, 10px) scale(1); }
+  50% { opacity: 0.8; transform: translate(100px, 10px) scale(0.86); }
+}
+
+/* ── Seam: a thread of stars (≥900px) and a hanging garland (<900px) ─── */
+.xmas-e-seam {
+  bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  right: calc(var(--panel-edge, 475px) - 14px);
+  top: 0;
+  width: 28px;
+  z-index: 6;
+}
+
+@media (max-width: 899.98px) {
+  .xmas-e-seam { display: none; }
+}
+
+.xmas-e-seam svg,
+.xmas-e-garland svg { display: block; overflow: visible; }
+
+.xmas-e-thread {
+  fill: none;
+  stroke: #D9A93C;
+  stroke-linecap: round;
+  stroke-opacity: 0.75;
+  stroke-width: 1;
+}
+
+.xmas-e-drop {
+  fill: none;
+  stroke: #D9A93C;
+  stroke-opacity: 0.7;
+  stroke-width: 0.8;
+}
+
+.xmas-e-bead { fill: #E5B84E; opacity: 0.75; }
+
+.xmas-e-tw {
+  animation: xmas-e-tw var(--tt) ease-in-out var(--td) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes xmas-e-tw {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.xmas-e-garland {
+  height: 30px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 6;
+}
+
+/* On the dark panel the thread can be a little brighter */
+:root[data-theme="dark"] .xmas-e-thread,
+:root[data-theme="dark"] .xmas-e-drop { stroke: #F3C85C; }
+
+/* ── Header: star ─────────────────────────────────────────────────────── */
+.xmas-e-hang {
+  align-items: center;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  pointer-events: none;
+  width: 40px;
+}
+
+.xmas-e-hstar { overflow: visible; }
+
+.xmas-e-hmain {
+  animation: xmas-e-hbreathe 5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.xmas-e-hglow { animation: xmas-e-hglow 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.xmas-e-hs1 { animation: xmas-e-tw 3.1s ease-in-out infinite; }
+.xmas-e-hs2 { animation: xmas-e-tw 4.3s ease-in-out -1.7s infinite; }
+
+@keyframes xmas-e-hbreathe {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(0.92) rotate(8deg); }
+}
+
+@keyframes xmas-e-hglow {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+:root[data-theme="dark"] .xmas-e-hstar { filter: drop-shadow(0 0 6px rgba(243, 200, 92, 0.45)); }
+
+/* ── Header: aurora hairline ──────────────────────────────────────────── */
+.xmas-e-hl {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
+.xmas-e-hl-line {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  height: 2px;
+  left: 0;
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.xmas-e-hl-line i,
+.xmas-e-hl-glow i {
+  background: linear-gradient(90deg, #174A37 0%, #2FBF8F 14%, #7DE8B5 28%, #F3C85C 42%, #7DE8B5 56%, #2FBF8F 70%, #174A37 84%, #2FBF8F 100%);
+  display: block;
+  height: 100%;
+  width: 200%;
+}
+
+.xmas-e-hl-glow {
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+  height: 12px;
+  left: 0;
+  mask-image: linear-gradient(180deg, #000, transparent);
+  opacity: 0.32;
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+  top: 2px;
+}
+
+.xmas-e-hl-line i { animation: xmas-e-slide 60s linear infinite; }
+.xmas-e-hl-glow i { animation: xmas-e-slide 60s linear infinite; }
+
+@keyframes xmas-e-slide {
+  to { transform: translateX(-50%); }
+}
+
+.xmas-e-hl-star {
+  animation: xmas-e-glint var(--t) ease-in-out var(--d) infinite;
+  left: var(--x);
+  line-height: 0;
+  margin-left: -4px;
+  position: absolute;
+  top: var(--y);
+}
+
+.xmas-e-hl-stars { inset: 0; position: absolute; }
+
+/* ── Greeting ─────────────────────────────────────────────────────────── */
+.xmas-e-greeting {
+  align-items: center;
+  animation: xmas-e-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  background: linear-gradient(112deg, #081628 0%, #0C2B36 48%, #164537 100%);
+  border: 1px solid rgba(243, 200, 92, 0.38);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  color: #fff;
+  display: flex;
+  gap: 14px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 56px 10px 16px;
+  position: relative;
+}
+
+@keyframes xmas-e-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.xmas-e-greeting.xmas-e-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.xmas-e-g-sky {
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 62%);
+  inset: 0;
+  mask-image: linear-gradient(90deg, transparent 20%, #000 62%);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.xmas-e-g-wisp {
+  animation: xmas-e-wisp 24s ease-in-out infinite alternate;
+  inset: -10% -6% -4% 30%;
+  position: absolute;
+  will-change: transform;
+}
+
+.xmas-e-g-wisp svg { display: block; height: 100%; width: 100%; }
+
+@keyframes xmas-e-wisp {
+  from { opacity: 0.55; transform: translateX(-5%); }
+  to { opacity: 1; transform: translateX(6%); }
+}
+
+.xmas-e-g-icon {
+  flex: none;
+  height: 40px;
+  line-height: 0;
+  position: relative;
+  width: 32px;
+  z-index: 1;
+}
+
+.xmas-e-g-icon svg,
+.xmas-e-g-motif svg { display: block; height: 100%; overflow: visible; width: 100%; }
+
+.xmas-e-g-text {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  position: relative;
+  text-wrap: pretty;
+  z-index: 1;
+}
+
+.xmas-e-g-text b {
+  color: #fff;
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 20px;
+}
+
+.xmas-e-g-motif {
+  height: 108px;
+  opacity: 0.5;
+  pointer-events: none;
+  position: absolute;
+  right: 64px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 84px;
+  z-index: 0;
+}
+
+.xmas-e-g-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.82);
+  cursor: pointer;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  margin-top: -20px;
+  padding: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  width: 40px;
+  z-index: 2;
+}
+
+.xmas-e-g-close:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.xmas-e-g-close:focus-visible { outline: 2px solid #F3C85C; outline-offset: 1px; }
+
+.xmas-e-g-tree .xmas-e-lines,
+.xmas-e-g-tree-big .xmas-e-lines { opacity: 0.95; }
+
+@media (max-width: 719.98px) {
+  .xmas-e-g-motif { display: none; }
+  .xmas-e-greeting { padding-right: 52px; }
+}
+
+@media (max-width: 479.98px) {
+  .xmas-e-greeting { gap: 10px; padding: 10px 48px 10px 12px; }
+  .xmas-e-g-icon { width: 28px; }
+  .xmas-e-g-text { font-size: 13px; line-height: 19px; }
+  .xmas-e-g-text b { font-size: 15px; }
+}

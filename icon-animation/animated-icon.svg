@@ -1,0 +1,81 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Plays once: the ring is drawn like a pen stroke, then the check is drawn inside it and pops.
+    Without CSS (or with reduced motion) the presentation attributes alone render the static icon.svg.
+  -->
+  <style>
+    /* Ring centreline length ~ 997.2: dash 998, gap 1000; offset 999 hides it, 0 shows it */
+    .esi-ring {
+      stroke-dasharray: 998 1000;
+      animation: esi-ring-draw 800ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    /* Check centreline length ~ 259.9: dash 261, gap 263; offset 262 hides it, 0 shows it */
+    .esi-check-stroke {
+      stroke-dasharray: 261 263;
+      animation:
+        esi-check-draw 450ms cubic-bezier(0.55, 0, 0.25, 1) 650ms both,
+        esi-hide 1ms linear 1100ms both;
+    }
+
+    /* Once drawn, the round-capped stroke is swapped for the exact filled check */
+    .esi-check-fill {
+      animation: esi-show 1ms linear 1100ms both;
+    }
+
+    .esi-check {
+      transform-origin: 268px 275px;
+      animation: esi-check-pop 420ms linear 1100ms both;
+    }
+
+    @keyframes esi-ring-draw {
+      from { stroke-dashoffset: 999; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes esi-check-draw {
+      from { stroke-dashoffset: 262; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes esi-hide {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    @keyframes esi-show {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes esi-check-pop {
+      0% { transform: scale(1); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
+      35% { transform: scale(1.12); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+      70% { transform: scale(0.97); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+      100% { transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .esi-ring,
+      .esi-check,
+      .esi-check-stroke,
+      .esi-check-fill {
+        animation: none;
+      }
+    }
+  </style>
+
+  <path class="esi-ring"
+    d="M395.252 83.696A221.538 221.538 0 1 0 395.252 428.304"
+    stroke="#12B0EE" stroke-width="68.923" stroke-linecap="round" />
+
+  <g class="esi-check">
+    <path class="esi-check-stroke" opacity="0"
+      d="M175.186 288.948L227.203 339.7L361.396 209.082"
+      stroke="#12B0EE" stroke-width="68.923" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="esi-check-fill"
+      fill-rule="evenodd" clip-rule="evenodd"
+      d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z"
+      fill="#12B0EE" />
+  </g>
+</svg>

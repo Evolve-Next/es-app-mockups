@@ -1,0 +1,331 @@
+/* New Year · F · The turn. Three pleated gold paper fans and a brass clock tag at the top right, paper
+   streamers under the header, one fan in the header, and a date-aware greeting. SVG + CSS only.
+   Festival colours: midnight #101A3F / #222F63, gold #E8C46A, cream #F6EEDC, muted blue #7C8FC9.
+   All overlays are pointer-events:none; motion is transform/opacity only. */
+
+/* ── Public · hero scene ────────────────────────────────────────────────── */
+
+.xfy-scene {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
+.xfy-wash {
+  background:
+    radial-gradient(52% 66% at 84% 10%, rgba(232, 196, 106, 0.22), rgba(232, 196, 106, 0) 72%),
+    linear-gradient(180deg, rgba(9, 14, 38, 0.52) 0%, rgba(9, 14, 38, 0.16) 42%, rgba(9, 14, 38, 0) 64%);
+  inset: 0;
+  position: absolute;
+}
+
+.xfy-drop {
+  animation: xfy-float 6.4s ease-in-out infinite alternate;
+  aspect-ratio: 240 / 430;
+  height: clamp(250px, 46vh, 410px);
+  pointer-events: none;
+  position: absolute;
+  right: clamp(10px, 3%, 42px);
+  top: -4px;
+}
+
+.xfy-drop svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.xfy-drop .xfy-b {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.xfy-b1 { animation: xfy-sway 5.6s ease-in-out -1.2s infinite alternate; }
+.xfy-b2 { animation: xfy-sway 6.4s ease-in-out -2.8s infinite alternate-reverse; }
+.xfy-b3 { animation: xfy-sway 7.1s ease-in-out -0.6s infinite alternate; }
+
+.xfy-curl {
+  animation: xfy-drift 7.4s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.xfy-curl2 { animation-duration: 8.6s; animation-delay: -3.2s; }
+.xfy-curl3 { animation-duration: 6.8s; animation-delay: -1.6s; }
+
+/* ── Seam thread and the mobile condensation ───────────────────────────── */
+
+.xfy-seam {
+  background:
+    linear-gradient(180deg, rgba(232, 196, 106, 0) 2%, rgba(232, 196, 106, 0.46) 26%, rgba(232, 196, 106, 0.12) 48%, rgba(232, 196, 106, 0.42) 73%, rgba(232, 196, 106, 0) 98%);
+  bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  right: var(--panel-edge, 475px);
+  top: 0;
+  width: 1px;
+}
+
+.xfy-seam::before {
+  background: linear-gradient(90deg, rgba(232, 196, 106, 0), rgba(232, 196, 106, 0.16));
+  bottom: 0;
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 14px;
+}
+
+@media (max-width: 899.98px) {
+  .xfy-seam { display: none; }
+}
+
+.xfy-band {
+  background:
+    radial-gradient(46% 260% at 86% 100%, rgba(232, 196, 106, 0.3), transparent 68%),
+    linear-gradient(180deg, #101a3f, #0a1230);
+  height: 28px;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 6;
+}
+
+.xfy-band::after {
+  background: linear-gradient(90deg, transparent, rgba(232, 196, 106, 0.55), rgba(246, 238, 220, 0.35), rgba(232, 196, 106, 0.45), transparent);
+  bottom: 0;
+  content: "";
+  height: 1px;
+  left: 8%;
+  position: absolute;
+  right: 8%;
+}
+
+.xfy-band-trio {
+  bottom: 2px;
+  color: #e8c46a;
+  display: block;
+  height: 24px;
+  position: absolute;
+  right: 16px;
+  width: 30px;
+}
+
+.xfy-band-trio svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.xfy-hang {
+  display: block;
+  height: 48px;
+  pointer-events: none;
+  width: 24px;
+}
+
+.xfy-hang svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.xfy-hdr-b {
+  animation: xfy-bob 4.8s ease-in-out -1.2s infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.xfy-streamers {
+  height: 20px;
+  pointer-events: none;
+  width: 100%;
+}
+
+.xfy-streamers svg {
+  display: block;
+  height: 20px;
+  overflow: visible;
+  width: 100%;
+}
+
+/* ── Greeting (dashboards) ──────────────────────────────────────────────── */
+
+.xfy-greeting {
+  align-items: center;
+  animation: xfy-greet 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #e8c46a 9%, transparent), transparent 58%),
+    var(--bg-surface);
+  border: 1px solid color-mix(in srgb, #e8c46a 40%, var(--border-main));
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 8px 10px 8px 14px;
+  pointer-events: none;
+  position: relative;
+}
+
+.xfy-greeting::before {
+  background: linear-gradient(90deg, transparent, rgba(232, 196, 106, 0.9), rgba(227, 138, 126, 0.55), transparent);
+  border-radius: 2px;
+  content: "";
+  height: 2px;
+  left: 18px;
+  position: absolute;
+  right: 18px;
+  top: -1px;
+}
+
+.xfy-g-icon {
+  color: #c9a23f;
+  display: block;
+  flex: none;
+  height: 34px;
+  width: 44px;
+}
+
+.xfy-g-icon svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.xfy-g-text {
+  color: var(--text-primary-main);
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 0;
+  min-width: 0;
+}
+
+.xfy-g-text b {
+  color: var(--text-primary);
+  display: inline;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.25;
+  margin-right: 6px;
+}
+
+.xfy-g-close {
+  align-items: center;
+  align-self: center;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 44px;
+  justify-content: center;
+  margin: -2px -4px -2px 0;
+  padding: 0;
+  pointer-events: auto;
+  width: 44px;
+}
+
+.xfy-g-close:hover {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+
+.xfy-g-close:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 2px;
+}
+
+.xfy-greeting.xfy-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+[data-theme="dark"] .xfy-greeting {
+  background:
+    linear-gradient(180deg, rgba(232, 196, 106, 0.1), transparent 58%),
+    var(--bg-surface);
+  border-color: color-mix(in srgb, #e8c46a 34%, var(--border-main));
+}
+
+[data-theme="dark"] .xfy-g-icon { color: #e8c46a; }
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+
+@keyframes xfy-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+
+@keyframes xfy-sway {
+  from { transform: rotate(-1.4deg); }
+  to { transform: rotate(1.4deg); }
+}
+
+@keyframes xfy-drift {
+  from { transform: rotate(-0.8deg) translateX(-1px); }
+  to { transform: rotate(0.8deg) translateX(1px); }
+}
+
+@keyframes xfy-bob {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(-3px) rotate(2deg); }
+}
+
+@keyframes xfy-greet {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 640px) {
+  .xfy-greeting { gap: 12px; }
+}
+
+.xfy-drop.xfy-still,
+.xfy-still .xfy-drop,
+.xfy-drop.xfy-still *,
+.xfy-still .xfy-b1,
+.xfy-still .xfy-b2,
+.xfy-still .xfy-b3,
+.xfy-still .xfy-curl,
+.xfy-still .xfy-hdr-b,
+.xfy-greeting.xfy-still,
+.xfy-greeting.xfy-still * {
+  animation: none;
+}
+
+.xfy-greeting.xfy-still,
+.xfy-still .xfy-greeting {
+  opacity: 1;
+  transform: none;
+}
+
+.xfy-still .xfy-greeting.xfy-leaving { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .xfy-drop,
+  .xfy-b1,
+  .xfy-b2,
+  .xfy-b3,
+  .xfy-curl,
+  .xfy-hdr-b,
+  .xfy-greeting {
+    animation: none;
+  }
+
+  .xfy-greeting.xfy-leaving { transition: none; }
+}

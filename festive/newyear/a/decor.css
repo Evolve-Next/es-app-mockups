@@ -1,0 +1,457 @@
+/* New Year · A · Midnight gold. Everything is pointer-events:none except the greeting's close button.
+   Festival colours: gold #FFCC5C, champagne #F7E7C1, amber #FFAA40, midnight navy #0A1230–#1E3F8F, brand-blue accent. */
+
+.ny-a-fw {
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: 9998;
+}
+
+/* ── Public: midnight sky over the photo ───────────────────────────────── */
+.ny-a-hero {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.ny-a-wash {
+  background:
+    radial-gradient(60% 40% at 30% 0%, rgba(30, 63, 143, 0.35), rgba(30, 63, 143, 0) 70%),
+    linear-gradient(180deg, rgba(6, 12, 36, 0.78) 0%, rgba(8, 16, 44, 0.45) 32%, rgba(10, 18, 48, 0.12) 62%, rgba(10, 18, 48, 0) 80%);
+  inset: 0;
+  position: absolute;
+}
+
+.ny-a-stars {
+  inset: 0;
+  position: absolute;
+}
+
+.ny-a-star {
+  background: #fff7e0;
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(255, 236, 190, 0.8);
+  position: absolute;
+}
+
+.ny-a-tw {
+  animation: ny-a-twinkle 3.6s ease-in-out infinite;
+}
+
+/* ── Festoon lights ────────────────────────────────────────────────────── */
+.ny-a-lights {
+  pointer-events: none;
+  position: absolute;
+}
+
+.ny-a-lights svg {
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+}
+
+.ny-a-wire {
+  fill: none;
+  stroke: #2b2a33;
+  stroke-linecap: round;
+  stroke-width: 1.1;
+}
+
+.ny-a-glass {
+  animation: ny-a-glass var(--tw, 3s) ease-in-out var(--td, 0s) infinite;
+}
+
+.ny-a-halo {
+  animation: ny-a-halo var(--tw, 3s) ease-in-out var(--td, 0s) infinite;
+  mix-blend-mode: screen;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ny-a-on-light .ny-a-wire {
+  stroke: #9b8a64;
+  stroke-width: 0.9;
+}
+
+.ny-a-on-light .ny-a-halo {
+  mix-blend-mode: normal;
+  opacity: 0.5;
+}
+
+[data-theme="dark"] .ny-a-on-light .ny-a-wire {
+  stroke: #c9b07a;
+}
+
+[data-theme="dark"] .ny-a-on-light .ny-a-halo {
+  mix-blend-mode: screen;
+}
+
+.ny-a-seam {
+  display: none;
+}
+
+.ny-a-mobile {
+  height: 28px;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 6;
+}
+
+@media (min-width: 900px) {
+  .ny-a-seam {
+    bottom: 0;
+    display: block;
+    right: var(--panel-edge, 475px);
+    top: 0;
+    width: 40px;
+    z-index: 5;
+  }
+
+  .ny-a-mobile {
+    display: none;
+  }
+}
+
+.ny-a-header {
+  inset: 0;
+}
+
+/* ── Header: gold starburst ────────────────────────────────────────────── */
+.ny-a-mark {
+  color: #b9862a;
+  display: flex;
+  flex: none;
+  height: 26px;
+  pointer-events: none;
+  width: 26px;
+}
+
+[data-theme="dark"] .ny-a-mark {
+  color: #f6cf6e;
+  filter: drop-shadow(0 0 4px rgba(255, 204, 92, 0.55));
+}
+
+.ny-a-mark-svg {
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.ny-a-mark .ny-a-rays {
+  animation: ny-a-bloom 6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.ny-a-mark .ny-a-core {
+  animation: ny-a-core 6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ── Greeting ──────────────────────────────────────────────────────────── */
+.ny-a-greeting {
+  align-items: center;
+  animation: ny-a-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+  background:
+    radial-gradient(70% 220% at 100% 50%, rgba(90, 169, 255, 0.22), rgba(90, 169, 255, 0) 60%),
+    linear-gradient(100deg, #0a1230 0%, #0f1d4a 38%, #16306e 72%, #1c3c86 100%);
+  border-radius: 12px;
+  box-shadow:
+    0 4px 14px rgba(10, 18, 48, 0.2),
+    inset 0 0 0 1px rgba(255, 204, 92, 0.22);
+  color: var(--static-white);
+  display: flex;
+  gap: 12px;
+  isolation: isolate;
+  min-height: 52px;
+  overflow: hidden;
+  padding: 12px 56px 12px 16px;
+  position: relative;
+}
+
+.ny-a-greeting::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 204, 92, 0.75) 30%, rgba(255, 244, 214, 0.95) 50%, rgba(255, 204, 92, 0.75) 70%, transparent);
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 1;
+}
+
+[data-theme="dark"] .ny-a-greeting {
+  box-shadow: inset 0 0 0 1px rgba(255, 204, 92, 0.24);
+}
+
+.ny-a-greeting.ny-a-leaving {
+  animation: ny-a-out 0.22s ease-in forwards;
+}
+
+.ny-a-g-icon {
+  color: #ffd36b;
+  display: flex;
+  filter: drop-shadow(0 0 5px rgba(255, 204, 92, 0.6));
+  flex: none;
+  height: 26px;
+  position: relative;
+  width: 26px;
+  z-index: 1;
+}
+
+.ny-a-g-icon-svg {
+  overflow: visible;
+  width: 100%;
+}
+
+.ny-a-g-icon .ny-a-rays path {
+  animation: ny-a-draw 0.9s ease-out 0.6s both;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.ny-a-g-text {
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  margin: 0;
+  min-width: 0;
+  position: relative;
+  text-wrap: pretty;
+  z-index: 1;
+}
+
+.ny-a-g-text b {
+  color: #ffd876;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .ny-a-g-text {
+    font-size: 15px;
+  }
+}
+
+.ny-a-g-count {
+  background: rgba(255, 204, 92, 0.12);
+  border: 1px solid rgba(255, 204, 92, 0.4);
+  border-radius: 999px;
+  color: #f7e7c1;
+  flex: none;
+  font-size: 13px;
+  margin-left: auto;
+  padding: 4px 10px;
+  position: relative;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.ny-a-g-count b {
+  color: #ffd876;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 599px) {
+  .ny-a-greeting {
+    flex-wrap: wrap;
+  }
+
+  /* Phone: the burst icon gives its width to the copy so the card stays under ~110px with the countdown */
+  .ny-a-greeting {
+    padding: 10px 48px 10px 14px;
+    row-gap: 6px;
+  }
+
+  .ny-a-g-icon {
+    display: none;
+  }
+
+  .ny-a-g-text {
+    flex: 1 1 100%;
+    line-height: 1.35;
+  }
+
+  .ny-a-g-count {
+    font-size: 12px;
+    margin-left: 0;
+    padding: 3px 9px;
+  }
+}
+
+/* A wide gold burst peeking in on the right, drawn ray by ray once the card lands */
+.ny-a-g-motif {
+  color: rgba(255, 214, 120, 0.32);
+  pointer-events: none;
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 170px;
+  z-index: 0;
+}
+
+.ny-a-g-motif-svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+}
+
+.ny-a-g-motif .ny-a-rays path {
+  animation: ny-a-draw 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s both;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.ny-a-g-motif .ny-a-tips,
+.ny-a-g-motif .ny-a-core {
+  animation: ny-a-fade 0.6s ease-out 1.6s both;
+}
+
+.ny-a-g-close {
+  align-items: center;
+  background: rgba(4, 10, 32, 0.45);
+  border: 0;
+  border-radius: 50%;
+  color: var(--static-white);
+  cursor: pointer;
+  display: flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background 0.15s;
+  width: 28px;
+  z-index: 2;
+}
+
+@media (max-width: 599px) {
+  .ny-a-g-close {
+    top: 10px;
+    transform: none;
+  }
+}
+
+/* 40×40 hit area around the 28px disc */
+.ny-a-g-close::after {
+  content: "";
+  inset: -6px;
+  position: absolute;
+}
+
+.ny-a-g-close:hover {
+  background: rgba(4, 10, 32, 0.75);
+}
+
+.ny-a-g-close:focus-visible {
+  outline: 2px solid #ffd876;
+  outline-offset: 2px;
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────────── */
+.ny-a-still,
+.ny-a-still * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────────────── */
+@keyframes ny-a-twinkle {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes ny-a-glass {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes ny-a-halo {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes ny-a-bloom {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.55);
+  }
+
+  14% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  24%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ny-a-core {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  10% {
+    transform: scale(1.5);
+  }
+}
+
+@keyframes ny-a-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes ny-a-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ny-a-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ny-a-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

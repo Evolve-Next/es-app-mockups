@@ -1,0 +1,71 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    "Liquid" - the mark is a glass vessel that drains and refills. 3.4s loop:
+      0-3%    rest on the exact icon; a pale glass rim (#7FD6F7, drawn inside
+              the edges so nothing leaves the 512 box) fades in under it
+      3-13%   the brand liquid drains out of the bottom (ease-in glug), the vessel stays visible
+      13-15%  vessel empty for ~70ms (rim + faint glass fill, never blank)
+      15-48%  liquid rises again with a travelling wave; the surface sloshes -10/+8/-5/+2.5deg
+              and settles flat. A lighter back wave (#7FD6F7) rides 24 units above it, half a
+              wavelength out of phase and travelling the other way, so the surface has depth
+      48-58%  surface clears the top; rim and back wave fade out under the full fill
+      58-100% rest on the exact static icon
+    The waves are one shared path used inside two clipPaths. Clipping and the effect layers
+    (opacity="0") only exist through CSS, so without CSS or with reduced motion only the two
+    #12B0EE paths of icon.svg render.
+  -->
+  <style>
+    .esq-fill { clip-path: url(#esq-c1); }
+    .esq-back { clip-path: url(#esq-c2); }
+    .esq-ghost, .esq-back, .esq-w1, .esq-w2 { animation: 3.4s infinite both; }
+    .esq-ghost { animation-name: esq-ghost; }
+    .esq-back { animation-name: esq-back; }
+    .esq-w1, .esq-w2 {
+      transform-box: view-box;
+      transform-origin: 256px 0;
+      animation-name: esq-level, esq-slosh, esq-run1;
+      animation-timing-function: linear;
+    }
+    .esq-w2 { animation-name: esq-level, esq-slosh, esq-run2; }
+
+    @keyframes esq-level {
+      0%, 3% { translate: 0 -30px; animation-timing-function: cubic-bezier(.55, 0, .9, .5); }
+      13%, 15% { translate: 0 570px; animation-timing-function: cubic-bezier(.25, .15, .35, 1); }
+      48%, 100% { translate: 0 -34px; }
+    }
+    @keyframes esq-slosh {
+      0%, 15% { rotate: 0deg; animation-timing-function: ease-in-out; }
+      22% { rotate: -10deg; animation-timing-function: ease-in-out; }
+      30% { rotate: 8deg; animation-timing-function: ease-in-out; }
+      37% { rotate: -5deg; animation-timing-function: ease-in-out; }
+      43% { rotate: 2.5deg; animation-timing-function: ease-in-out; }
+      48% { rotate: -1deg; animation-timing-function: ease-out; }
+      52%, 100% { rotate: 0deg; }
+    }
+    @keyframes esq-run1 { from { transform: translateX(0); } to { transform: translateX(-512px); } }
+    @keyframes esq-run2 { from { transform: translate(-128px, -24px); } to { transform: translate(384px, -24px); } }
+    @keyframes esq-ghost { 0%, 1% { opacity: 0; } 5%, 50% { opacity: 1; } 58%, 100% { opacity: 0; } }
+    @keyframes esq-back { 0%, 1% { opacity: 0; } 3%, 49% { opacity: 1; } 54%, 100% { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .esq-fill, .esq-back { clip-path: none; }
+      .esq-ghost, .esq-back, .esq-w1, .esq-w2 { animation: none; }
+    }
+  </style>
+  <defs>
+    <path id="esq-w" d="M-512 0q64-40 128 0t128 0t128 0t128 0t128 0t128 0t128 0t128 0t128 0t128 0t128 0t128 0t128 0t128 0V1240H-512Z" />
+    <clipPath id="esq-c1"><use href="#esq-w" class="esq-w1" /></clipPath>
+    <clipPath id="esq-k"><use href="#esq-p1" /><use href="#esq-p2" /></clipPath>
+    <clipPath id="esq-c2"><use href="#esq-w" class="esq-w2" /></clipPath>
+  </defs>
+  <use href="#esq-m" class="esq-ghost" opacity="0" fill="#7FD6F7" fill-opacity=".25" stroke="#7FD6F7" stroke-width="20" clip-path="url(#esq-k)" />
+  <use href="#esq-m" class="esq-back" opacity="0" fill="#7FD6F7" />
+  <g class="esq-fill" fill="#12B0EE">
+    <g id="esq-m">
+      <path id="esq-p1" fill-rule="evenodd" clip-rule="evenodd"
+        d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z" />
+      <path id="esq-p2" fill-rule="evenodd" clip-rule="evenodd"
+        d="M256 68.9231C152.68 68.9231 68.9231 152.68 68.9231 256C68.9231 359.32 152.68 443.077 256 443.077C300.584 443.077 341.442 427.524 373.58 401.518C388.375 389.546 410.074 391.834 422.047 406.63C434.019 421.425 431.731 443.125 416.935 455.097C372.976 490.669 316.932 512 256 512C114.615 512 0 397.385 0 256C0 114.615 114.615 0 256 0C316.932 0 372.976 21.3311 416.935 56.903C431.731 68.8754 434.019 90.5749 422.047 105.37C410.074 120.166 388.375 122.454 373.58 110.482C341.442 84.4757 300.584 68.9231 256 68.9231Z" />
+    </g>
+  </g>
+</svg>

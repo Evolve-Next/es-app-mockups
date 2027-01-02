@@ -1,0 +1,495 @@
+/* New Year · D · Page one. Everything is pointer-events:none except the greeting's close button.
+   Festival colours: gold #D9A93A / #F3D27A, champagne #FBF4E4, midnight navy #14213D, brass #9C7424. */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap");
+
+/* ── The calendar (sized in em: set font-size on a variant) ────────────── */
+.ny-d-cal {
+  --navy: #14213d;
+  box-sizing: border-box;
+  padding-top: 1.1em;
+  pointer-events: none;
+  position: relative;
+  width: 10em;
+}
+
+.ny-d-big { font-size: clamp(13px, 1.2vw, 17px); }
+.ny-d-mini { --fall: 3em; font-size: 3.6px; }
+.ny-d-small { --fall: 7em; font-size: 3.1px; }
+
+.ny-d-leaf {
+  align-items: center;
+  background: linear-gradient(160deg, #fffaf0, #fbf4e4 55%, #f1e6cd);
+  border-radius: 0 0 0.5em 0.5em;
+  box-shadow: 0 0.1em 0.3em rgba(20, 33, 61, 0.25);
+  box-sizing: border-box;
+  color: var(--navy);
+  display: flex;
+  flex-direction: column;
+  height: 10.6em;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.ny-d-leaf-month {
+  background: var(--navy);
+  box-sizing: border-box;
+  color: #f3d27a;
+  font: 700 0.72em/1 Roboto, system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  padding: 1.5em 0 0.85em;
+  text-align: center;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+.ny-d-leaf-day {
+  flex: 1;
+  font: 700 5.4em/1.12 "Playfair Display", Georgia, "Times New Roman", serif;
+  font-variant-numeric: lining-nums;
+}
+
+.ny-d-leaf-dow {
+  color: #9c7424;
+  font: 700 0.7em/1 Roboto, system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  padding-bottom: 1.1em;
+  text-transform: uppercase;
+}
+
+/* The leaves still to come, one edge per page */
+.ny-d-stack {
+  background: repeating-linear-gradient(0deg, #d9cdb0 0 0.07em, #fbf4e4 0.07em 0.26em);
+  border-radius: 0 0 0.5em 0.5em;
+  bottom: calc(var(--pages) * -0.26em);
+  box-shadow: 0 0.5em 1em rgba(0, 0, 0, 0.35);
+  height: 3em;
+  left: 0.12em;
+  position: absolute;
+  right: 0.12em;
+}
+
+.ny-d-bind {
+  background: linear-gradient(180deg, #f3d27a, #c9a24b 40%, #8a6418);
+  border-radius: 0.3em;
+  box-shadow: 0 0.12em 0.25em rgba(0, 0, 0, 0.3);
+  height: 1.5em;
+  left: -0.25em;
+  position: absolute;
+  right: -0.25em;
+  top: 0;
+  z-index: 3;
+}
+
+.ny-d-bind i {
+  border: 0.2em solid #e4e7ec;
+  border-radius: 0.5em;
+  box-shadow: 0 0 0 0.05em rgba(20, 33, 61, 0.35);
+  box-sizing: border-box;
+  height: 1.7em;
+  left: 24%;
+  position: absolute;
+  top: -0.75em;
+  width: 0.75em;
+}
+
+.ny-d-bind i + i { left: auto; right: 24%; }
+
+/* 31 December: the last leaf lifts, waiting */
+.ny-d-eve .ny-d-today {
+  animation: ny-d-lift 3.4s ease-in-out infinite alternate;
+  transform-origin: 50% 0;
+}
+
+@keyframes ny-d-lift {
+  0%, 35% { transform: perspective(30em) rotateX(0); }
+  100% { transform: perspective(30em) rotateX(-13deg); }
+}
+
+/* January: page one, with a gold header and the brand-blue numeral */
+.ny-d-new .ny-d-today .ny-d-leaf-month {
+  background: linear-gradient(90deg, #c9a24b, #f3d27a 50%, #c9a24b);
+  color: var(--navy);
+}
+
+.ny-d-new .ny-d-today .ny-d-leaf-day { color: var(--primary-main); }
+
+.ny-d-old {
+  animation: ny-d-tear 1.5s cubic-bezier(0.5, 0, 0.8, 0.45) 1.1s both;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 1.1em;
+  transform-origin: 22% 0;
+  z-index: 2;
+}
+
+@keyframes ny-d-tear {
+  0% { opacity: 1; transform: none; }
+  16% { transform: translateY(0.3em) rotate(-3deg); }
+  30% { transform: translateY(0.6em) rotate(2.5deg); }
+  100% { opacity: 0; transform: translate(-3.5em, var(--fall, 13em)) rotate(-34deg); }
+}
+
+/* Small sizes: the number only */
+.ny-d-small .ny-d-leaf,
+.ny-d-mini .ny-d-leaf { height: 9.4em; }
+
+.ny-d-small .ny-d-leaf-month,
+.ny-d-mini .ny-d-leaf-month {
+  /* The band stays, its text goes (font-size: 0 would also zero an em height) */
+  height: 3.3em;
+  overflow: hidden;
+  padding: 0;
+  text-indent: -99em;
+  white-space: nowrap;
+}
+
+.ny-d-small .ny-d-leaf-dow,
+.ny-d-mini .ny-d-leaf-dow { display: none; }
+
+.ny-d-small .ny-d-leaf-day,
+.ny-d-mini .ny-d-leaf-day { font-size: 5.8em; line-height: 1.18; }
+
+.ny-d-small .ny-d-stack,
+.ny-d-mini .ny-d-stack { box-shadow: 0 0.4em 0.8em rgba(0, 0, 0, 0.22); }
+
+[data-theme="dark"] .ny-d-small .ny-d-leaf,
+[data-theme="dark"] .ny-d-mini .ny-d-leaf { box-shadow: 0 0 0 1px rgba(243, 210, 122, 0.35); }
+
+/* ── Public: hero ──────────────────────────────────────────────────────── */
+.ny-d-hero {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.ny-d-wash {
+  background:
+    radial-gradient(58% 52% at 86% 20%, rgba(20, 33, 61, 0.78), rgba(20, 33, 61, 0) 72%),
+    linear-gradient(180deg, rgba(20, 33, 61, 0.42), rgba(20, 33, 61, 0) 55%);
+  inset: 0;
+  position: absolute;
+}
+
+.ny-d-calwrap {
+  position: absolute;
+  right: clamp(64px, 11%, 130px);
+  top: 112px;
+  transform: rotate(3deg);
+}
+
+/* ── The year ruler ────────────────────────────────────────────────────── */
+.ny-d-ruler {
+  --gold: #e9c66b;
+  --tick: rgba(243, 210, 122, 0.85);
+  --tick-soft: rgba(243, 210, 122, 0.5);
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.ny-d-ticks,
+.ny-d-fill,
+.ny-d-months span,
+.ny-d-mark { position: absolute; }
+
+.ny-d-fill { background: linear-gradient(var(--dir, 180deg), #f3d27a, #d9a93a); }
+
+.ny-d-months span {
+  font: 600 10px/1 Roboto, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.ny-d-mark {
+  align-items: center;
+  display: flex;
+}
+
+.ny-d-mark i {
+  background: linear-gradient(135deg, #fff3c9, #d9a93a);
+  box-shadow: 0 0 0 2px rgba(20, 33, 61, 0.55), 0 0 10px rgba(243, 210, 122, 0.8);
+  flex: none;
+  height: 9px;
+  transform: rotate(45deg);
+  width: 9px;
+}
+
+.ny-d-mark span {
+  background: rgba(20, 33, 61, 0.88);
+  border: 1px solid rgba(243, 210, 122, 0.55);
+  border-radius: 999px;
+  color: #f3d27a;
+  font: 600 11px/1 Roboto, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+
+/* Vertical: down the seam, on the photo side */
+.ny-d-seam {
+  bottom: 0;
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  right: var(--panel-edge);
+  top: 0;
+  width: 40px;
+  z-index: 5;
+}
+
+.ny-d-ruler-v { border-right: 1px solid var(--tick-soft); }
+
+.ny-d-ruler-v .ny-d-ticks {
+  background:
+    repeating-linear-gradient(180deg, var(--tick) 0 1.5px, transparent 1.5px calc(100% / 12)),
+    repeating-linear-gradient(180deg, var(--tick-soft) 0 1px, transparent 1px calc(100% / 48)) right / 6px 100% no-repeat;
+  bottom: 0;
+  right: 0;
+  top: 0;
+  width: 13px;
+}
+
+.ny-d-ruler-v .ny-d-fill {
+  animation: ny-d-grow-v 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+  bottom: 0;
+  right: -1px;
+  top: 0;
+  transform: scaleY(var(--f));
+  transform-origin: 50% 0;
+  width: 3px;
+}
+
+.ny-d-ruler-v .ny-d-months span {
+  color: rgba(255, 255, 255, 0.78);
+  right: 20px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  top: calc((var(--i) + 0.5) * 100% / 12);
+  transform: translateY(-50%);
+}
+
+.ny-d-ruler-v .ny-d-months .ny-d-now { color: #f3d27a; font-weight: 800; }
+
+.ny-d-ruler-v .ny-d-mark {
+  animation: ny-d-fade 0.5s ease-out 1.6s both;
+  display: block;
+  inset: 0;
+}
+
+/* The diamond travels with the date; the label stays pinned at the top, clear of the tagline at any width */
+.ny-d-ruler-v .ny-d-mark i {
+  margin-top: -4.5px;
+  position: absolute;
+  right: -5px;
+  top: clamp(22px, calc(var(--f) * 100%), calc(100% - 22px));
+}
+
+.ny-d-ruler-v .ny-d-mark span {
+  position: absolute;
+  right: 36px;
+  top: 22px;
+}
+
+@keyframes ny-d-grow-v { from { transform: scaleY(0); } }
+@keyframes ny-d-grow-h { from { transform: scaleX(0); } }
+@keyframes ny-d-fade { from { opacity: 0; } }
+
+/* Horizontal: the header's bottom edge, and the top of the form under 900px */
+.ny-d-edge,
+.ny-d-mobile {
+  height: 16px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.ny-d-mobile { z-index: 5; }
+/* Under 900px the ticks are enough; the initials would run under the small calendar */
+.ny-d-mobile .ny-d-months { display: none; }
+
+.ny-d-ruler-h {
+  --dir: 90deg;
+  --tick: rgba(156, 116, 36, 0.75);
+  --tick-soft: rgba(156, 116, 36, 0.4);
+}
+
+[data-theme="dark"] .ny-d-ruler-h {
+  --tick: rgba(243, 210, 122, 0.8);
+  --tick-soft: rgba(243, 210, 122, 0.4);
+}
+
+.ny-d-ruler-h .ny-d-ticks {
+  background:
+    repeating-linear-gradient(90deg, var(--tick) 0 1.5px, transparent 1.5px calc(100% / 12)),
+    repeating-linear-gradient(90deg, var(--tick-soft) 0 1px, transparent 1px calc(100% / 48)) top / 100% 4px no-repeat;
+  height: 8px;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+.ny-d-ruler-h .ny-d-fill {
+  animation: ny-d-grow-h 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+  height: 2px;
+  left: 0;
+  right: 0;
+  top: 0;
+  transform: scaleX(var(--f));
+  transform-origin: 0 50%;
+}
+
+.ny-d-ruler-h .ny-d-months span {
+  color: var(--text-secondary);
+  font-size: 9px;
+  left: calc(var(--i) * 100% / 12 + 6px);
+  opacity: 0.8;
+  top: 6px;
+}
+
+.ny-d-ruler-h .ny-d-months .ny-d-now { color: #9c7424; font-weight: 800; opacity: 1; }
+[data-theme="dark"] .ny-d-ruler-h .ny-d-months .ny-d-now { color: #f3d27a; }
+
+.ny-d-ruler-h .ny-d-mark {
+  animation: ny-d-fade 0.5s ease-out 1.6s both;
+  left: clamp(8px, calc(var(--f) * 100%), calc(100% - 8px));
+  top: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.ny-d-ruler-h .ny-d-mark i {
+  animation: ny-d-glow 2.8s ease-in-out 2.2s infinite alternate;
+  box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 8px rgba(217, 169, 58, 0.9);
+  height: 8px;
+  width: 8px;
+}
+
+.ny-d-ruler-h .ny-d-mark span { display: none; }
+
+@keyframes ny-d-glow {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
+
+.ny-d-mcal {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+  position: absolute;
+  right: 22px;
+  top: 12px;
+  transform: rotate(4deg);
+}
+
+@media (min-width: 900px) {
+  .ny-d-seam { display: block; }
+  .ny-d-mobile { display: none; }
+}
+
+/* ── Header: today's leaf ──────────────────────────────────────────────── */
+.ny-d-hang {
+  display: inline-flex;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+  margin-right: 10px;
+  pointer-events: none;
+  transform: rotate(-4deg);
+}
+
+/* ── Greeting ──────────────────────────────────────────────────────────── */
+.ny-d-greeting {
+  align-items: center;
+  animation: ny-d-in 0.45s ease-out both;
+  background: color-mix(in srgb, #d9a93a 7%, var(--bg-surface));
+  border: 1px solid color-mix(in srgb, #d9a93a 38%, var(--border-main));
+  border-radius: 12px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  display: flex;
+  gap: 14px;
+  padding: 10px 56px 10px 16px;
+  position: relative;
+}
+
+.ny-d-g-cal {
+  display: inline-flex;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+  flex: none;
+  padding-bottom: 3px;
+  transform: rotate(-3deg);
+}
+
+.ny-d-g-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.ny-d-g-text b { font-size: 15px; font-weight: 700; }
+
+.ny-d-count {
+  background: color-mix(in srgb, #d9a93a 22%, transparent);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.ny-d-g-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+}
+
+.ny-d-g-close:hover {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+
+.ny-d-g-close:focus-visible {
+  outline: 2px solid var(--primary-main);
+  outline-offset: 2px;
+}
+
+.ny-d-leaving { opacity: 0; transition: opacity 0.2s ease-out; }
+
+@keyframes ny-d-in { from { opacity: 0; transform: translateY(-6px); } }
+
+@media (max-width: 640px) {
+  .ny-d-greeting { align-items: flex-start; gap: 12px; padding: 12px 46px 10px 12px; }
+  .ny-d-g-text { font-size: 13px; line-height: 1.45; }
+  .ny-d-g-text b { font-size: 14px; }
+  .ny-d-g-close { right: 4px; top: 4px; transform: none; }
+}
+
+/* ── Reduced motion: every ornament stays, nothing moves ───────────────── */
+.ny-d-still,
+.ny-d-still * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="ny-d-"],
+  [class*=" ny-d-"] {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ny-d-old { display: none; }
+}

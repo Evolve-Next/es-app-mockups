@@ -1,0 +1,438 @@
+/* Christmas · A · First snow. Everything is pointer-events:none except the greeting's close button.
+   Festival colours: red #C8172C, pine #174A37, gold #E9C66B, warm white #FFE9B8, snow #FFFFFF. */
+
+/* ── Snow (hero + greeting flurry) ─────────────────────────────────────── */
+.xmas-a-snow {
+  container-type: size;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
+.xmas-a-flake {
+  animation: xmas-a-fall var(--dur) linear var(--delay) infinite;
+  left: var(--x);
+  opacity: var(--o);
+  position: absolute;
+  top: -18px;
+}
+
+.xmas-a-flake b {
+  animation: xmas-a-sway var(--sw) ease-in-out var(--delay) infinite alternate;
+  background: radial-gradient(circle, #fff 0 34%, rgba(255, 255, 255, 0.55) 52%, rgba(255, 255, 255, 0) 72%);
+  border-radius: 50%;
+  display: block;
+  height: var(--s);
+  width: var(--s);
+}
+
+/* Bokeh: big, soft, out-of-focus flakes close to the lens */
+.xmas-a-near b {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0.4) 40%, rgba(255, 255, 255, 0) 70%);
+}
+
+.xmas-a-far b {
+  animation: none;
+  background: radial-gradient(circle, #fff 0 45%, rgba(255, 255, 255, 0) 75%);
+}
+
+/* The big flakes melt away by 70% of the height, well above the tagline */
+.xmas-a-near {
+  animation-name: xmas-a-fall-near;
+}
+
+/* Reduced motion: the flakes hold still where they are */
+.xmas-a-still .xmas-a-flake {
+  top: var(--y);
+}
+
+/* ── Public: hero ──────────────────────────────────────────────────────── */
+.xmas-a-hero {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+/* A cool winter-dusk wash from the top, and the warm spill of the fairy lights along the seam */
+.xmas-a-wash {
+  background:
+    radial-gradient(38% 75% at 100% 48%, rgba(255, 186, 102, 0.3), rgba(255, 186, 102, 0) 70%),
+    linear-gradient(180deg, rgba(10, 24, 50, 0.6) 0%, rgba(10, 24, 50, 0.22) 45%, rgba(10, 24, 50, 0) 68%);
+  inset: 0;
+  position: absolute;
+}
+
+/* ── Fairy lights (seam, mobile top, header) ───────────────────────────── */
+.xmas-a-lights {
+  pointer-events: none;
+  position: absolute;
+}
+
+.xmas-a-lights svg {
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+}
+
+.xmas-a-wire {
+  fill: none;
+  stroke: #2f3a2a;
+  stroke-linecap: round;
+  stroke-width: 1.1;
+}
+
+.xmas-a-tw .xmas-a-glass {
+  animation: xmas-a-twinkle var(--tw, 3.2s) ease-in-out var(--td, 0s) infinite;
+}
+
+.xmas-a-halo {
+  mix-blend-mode: screen;
+}
+
+.xmas-a-on-light .xmas-a-wire {
+  stroke: #7f8a75;
+  stroke-width: 0.9;
+}
+
+.xmas-a-on-light .xmas-a-halo {
+  mix-blend-mode: normal;
+  opacity: 0.5;
+}
+
+[data-theme="dark"] .xmas-a-on-light .xmas-a-wire {
+  stroke: #b9b08a;
+}
+
+[data-theme="dark"] .xmas-a-on-light .xmas-a-halo {
+  mix-blend-mode: screen;
+}
+
+.xmas-a-seam {
+  display: none;
+}
+
+.xmas-a-mobile {
+  height: 26px;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 6;
+}
+
+@media (min-width: 900px) {
+  .xmas-a-seam {
+    bottom: 0;
+    display: block;
+    right: var(--panel-edge, 475px);
+    top: 0;
+    width: 40px;
+    z-index: 5;
+  }
+
+  .xmas-a-mobile {
+    display: none;
+  }
+}
+
+.xmas-a-header {
+  inset: 0;
+}
+
+/* ── Header: glass bauble on a gold thread ─────────────────────────────── */
+.xmas-a-hang {
+  display: block;
+  flex: none;
+  height: 64px;
+  pointer-events: none;
+  position: relative;
+  width: 26px;
+}
+
+.xmas-a-bauble {
+  animation: xmas-a-swing 5.2s ease-in-out -1.3s infinite alternate;
+  left: 0;
+  overflow: visible;
+  position: absolute;
+  top: 0;
+  transform-origin: 13px 0;
+}
+
+.xmas-a-thread {
+  stroke: #b8913d;
+  stroke-width: 0.8;
+}
+
+.xmas-a-glint {
+  animation: xmas-a-glint 4.8s ease-in-out infinite;
+  opacity: 0;
+}
+
+[data-theme="dark"] .xmas-a-bauble {
+  filter: drop-shadow(0 0 5px rgba(229, 52, 63, 0.45));
+}
+
+/* ── Greeting ──────────────────────────────────────────────────────────── */
+.xmas-a-greeting {
+  align-items: center;
+  animation: xmas-a-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+  background:
+    radial-gradient(90% 180% at 0% 0%, rgba(44, 112, 82, 0.55), rgba(44, 112, 82, 0) 60%),
+    linear-gradient(100deg, #0c2a20 0%, #113a2b 32%, #174a37 66%, #1b5641 100%);
+  border-radius: 12px;
+  box-shadow:
+    0 4px 14px rgba(13, 44, 33, 0.18),
+    inset 0 0 0 1px rgba(233, 198, 107, 0.24);
+  color: var(--static-white);
+  display: flex;
+  gap: 12px;
+  isolation: isolate;
+  min-height: 52px;
+  overflow: hidden;
+  padding: 12px 56px 12px 16px;
+  position: relative;
+}
+
+/* Gold foil hairline along the top edge */
+.xmas-a-greeting::before {
+  background: linear-gradient(90deg, transparent, rgba(233, 198, 107, 0.75) 30%, rgba(255, 244, 214, 0.95) 50%, rgba(233, 198, 107, 0.75) 70%, transparent);
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 1;
+}
+
+[data-theme="dark"] .xmas-a-greeting {
+  box-shadow: inset 0 0 0 1px rgba(233, 198, 107, 0.24);
+}
+
+.xmas-a-greeting.xmas-a-leaving {
+  animation: xmas-a-out 0.22s ease-in forwards;
+}
+
+.xmas-a-flurry {
+  z-index: 0;
+}
+
+.xmas-a-flurry .xmas-a-flake {
+  animation-delay: calc(var(--delay) * -0.22);
+  animation-duration: calc(var(--dur) * 0.34);
+  animation-fill-mode: forwards;
+  animation-iteration-count: 2;
+}
+
+.xmas-a-flurry .xmas-a-flake b {
+  height: calc(var(--s) * 0.6);
+  width: calc(var(--s) * 0.6);
+}
+
+.xmas-a-g-icon {
+  color: #f3d27a;
+  display: flex;
+  filter: drop-shadow(0 0 5px rgba(243, 210, 122, 0.55));
+  flex: none;
+  position: relative;
+  z-index: 1;
+}
+
+.xmas-a-g-text {
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  margin: 0;
+  position: relative;
+  text-wrap: pretty;
+  z-index: 1;
+}
+
+.xmas-a-g-text b {
+  color: #f6da8a;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .xmas-a-g-text {
+    font-size: 15px;
+  }
+}
+
+/* A large crystal peeking in on the right, stroked in once the card lands */
+.xmas-a-g-motif {
+  pointer-events: none;
+  position: absolute;
+  right: -28px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 150px;
+  z-index: 0;
+}
+
+.xmas-a-g-motif svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+}
+
+.xmas-a-g-motif path {
+  animation: xmas-a-draw 1.8s ease-out 0.75s both;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-width: 0.6;
+}
+
+.xmas-a-g-motif2 {
+  right: 128px;
+  top: 30%;
+  transform: translateY(-50%) rotate(14deg);
+  width: 40px;
+}
+
+.xmas-a-g-motif2 path {
+  animation-delay: 1.2s;
+  stroke: rgba(243, 210, 122, 0.3);
+  stroke-width: 1;
+}
+
+@media (max-width: 599px) {
+  .xmas-a-g-motif2 {
+    display: none;
+  }
+}
+
+.xmas-a-g-close {
+  align-items: center;
+  background: rgba(4, 28, 20, 0.4);
+  border: 0;
+  border-radius: 50%;
+  color: var(--static-white);
+  cursor: pointer;
+  display: flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background 0.15s;
+  width: 28px;
+  z-index: 2;
+}
+
+/* 40×40 hit area around the 28px disc */
+.xmas-a-g-close::after {
+  content: "";
+  inset: -6px;
+  position: absolute;
+}
+
+.xmas-a-g-close:hover {
+  background: rgba(4, 28, 20, 0.7);
+}
+
+.xmas-a-g-close:focus-visible {
+  outline: 2px solid #f6da8a;
+  outline-offset: 2px;
+}
+
+/* ── Reduced motion: nothing moves; static ornaments stay fully drawn ─── */
+.xmas-a-still,
+.xmas-a-still * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────────────── */
+@keyframes xmas-a-fall {
+  to {
+    transform: translate3d(var(--dx), calc(100cqh + 36px), 0);
+  }
+}
+
+@keyframes xmas-a-fall-near {
+  0%,
+  52% {
+    opacity: var(--o);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate3d(var(--dx), calc(100cqh + 36px), 0);
+  }
+}
+
+@keyframes xmas-a-sway {
+  from {
+    transform: translateX(-5px);
+  }
+
+  to {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes xmas-a-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes xmas-a-swing {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes xmas-a-glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+
+  78% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes xmas-a-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes xmas-a-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes xmas-a-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

@@ -1,0 +1,53 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    "Clock tick: scheduled -> delivered", 4s loop. The ring is a watch face and the check is a pair of
+    hands at 10:10 pivoting on the check's vertex (227.203, 339.699).
+      0-7%     the watch is set: hands wind back smoothly to 10:00 (minute tip at 12) as 12 hour marks
+               fade in clockwise
+      11-44%   ten crisp one-minute ticks (one every 144ms, each a 32ms snap with a small recoil)
+      44-54%   10:10 arrives, the clock fires: marks shrink away, the hands pop and flash a light tint,
+               and the exact check path swaps back in at 46%
+      54-100%  rest on the exact icon.svg
+    The hands are rebuilt as two 68.92-wide rounded bars (rx 29.54, the check's own corner radius). They
+    and the marks are opacity="0" by default, so without CSS or with reduced motion it is icon.svg.
+  -->
+  <style>
+    .eck-a,.eck-m line{animation:4s infinite both}
+    .eck-mn,.eck-hr,.eck-c{transform-origin:227.203px 339.699px}
+    .eck-mn{animation-name:eck-mn;animation-timing-function:cubic-bezier(.3,1.2,.4,1.4)}
+    .eck-hr{animation-name:eck-hr;animation-timing-function:cubic-bezier(.3,1.2,.4,1.4)}
+    .eck-h{animation-name:eck-h;animation-timing-function:step-end}
+    .eck-st{animation-name:eck-st;animation-timing-function:step-end}
+    .eck-c{animation-name:eck-c}
+    .eck-m line{animation-name:eck-m;transform-box:fill-box;transform-origin:center}
+    @keyframes eck-mn{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.6,0,.3,1)}7%,11%{transform:rotate(-38.3deg)}11.8%,14.6%{transform:rotate(-34.47deg)}15.4%,18.2%{transform:rotate(-30.64deg)}19%,21.8%{transform:rotate(-26.81deg)}22.6%,25.4%{transform:rotate(-22.98deg)}26.2%,29%{transform:rotate(-19.15deg)}29.8%,32.6%{transform:rotate(-15.32deg)}33.4%,36.2%{transform:rotate(-11.49deg)}37%,39.8%{transform:rotate(-7.66deg)}40.6%,43.4%{transform:rotate(-3.83deg)}44.2%,100%{transform:rotate(0)}}
+    @keyframes eck-hr{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.6,0,.3,1)}7%,11%{transform:rotate(-5deg)}11.8%,14.6%{transform:rotate(-4.5deg)}15.4%,18.2%{transform:rotate(-4deg)}19%,21.8%{transform:rotate(-3.5deg)}22.6%,25.4%{transform:rotate(-3deg)}26.2%,29%{transform:rotate(-2.5deg)}29.8%,32.6%{transform:rotate(-2deg)}33.4%,36.2%{transform:rotate(-1.5deg)}37%,39.8%{transform:rotate(-1deg)}40.6%,43.4%{transform:rotate(-0.5deg)}44.2%,100%{transform:rotate(0)}}
+    @keyframes eck-h{0%{opacity:1}46%,100%{opacity:0}}
+    @keyframes eck-st{0%{opacity:0}46%,100%{opacity:1}}
+    @keyframes eck-c{0%,44.2%{transform:scale(1);fill:#12B0EE;animation-timing-function:cubic-bezier(.2,.8,.3,1)}46.6%{transform:scale(1.08);fill:#62CBF5;animation-timing-function:ease-in-out}51%{fill:#12B0EE}54%,100%{transform:scale(1);fill:#12B0EE}}
+    @keyframes eck-m{0%{opacity:0;transform:scale(.2)}6%,44.2%{opacity:.6;transform:scale(1)}48.7%,100%{opacity:0;transform:scale(.2)}}
+    @media (prefers-reduced-motion:reduce){.eck-a,.eck-m line{animation:none}}
+  </style>
+  <g class="eck-m" stroke="#12B0EE" stroke-width="16" stroke-linecap="round">
+    <line opacity="0" x1="256" y1="104" x2="256" y2="88" style="animation-delay:0s"/>
+    <line opacity="0" x1="332" y1="124.36" x2="340" y2="110.51" style="animation-delay:0.01s"/>
+    <line opacity="0" x1="387.64" y1="180" x2="401.49" y2="172" style="animation-delay:0.02s"/>
+    <line opacity="0" x1="408" y1="256" x2="424" y2="256" style="animation-delay:0.03s"/>
+    <line opacity="0" x1="387.64" y1="332" x2="401.49" y2="340" style="animation-delay:0.04s"/>
+    <line opacity="0" x1="332" y1="387.64" x2="340" y2="401.49" style="animation-delay:0.05s"/>
+    <line opacity="0" x1="256" y1="408" x2="256" y2="424" style="animation-delay:0.07s"/>
+    <line opacity="0" x1="180" y1="387.64" x2="172" y2="401.49" style="animation-delay:0.08s"/>
+    <line opacity="0" x1="124.36" y1="332" x2="110.51" y2="340" style="animation-delay:0.09s"/>
+    <line opacity="0" x1="104" y1="256" x2="88" y2="256" style="animation-delay:0.1s"/>
+    <line opacity="0" x1="124.36" y1="180" x2="110.51" y2="172" style="animation-delay:0.11s"/>
+    <line opacity="0" x1="180" y1="124.36" x2="172" y2="110.51" style="animation-delay:0.12s"/>
+  </g>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M256 68.9231C152.68 68.9231 68.9231 152.68 68.9231 256C68.9231 359.32 152.68 443.077 256 443.077C300.584 443.077 341.442 427.524 373.58 401.518C388.375 389.546 410.074 391.834 422.047 406.63C434.019 421.425 431.731 443.125 416.935 455.097C372.976 490.669 316.932 512 256 512C114.615 512 0 397.385 0 256C0 114.615 114.615 0 256 0C316.932 0 372.976 21.3311 416.935 56.903C431.731 68.8754 434.019 90.5749 422.047 105.37C410.074 120.166 388.375 122.454 373.58 110.482C341.442 84.4757 300.584 68.9231 256 68.9231Z" fill="#12B0EE"/>
+  <g class="eck-a eck-c" fill="#12B0EE">
+    <path class="eck-a eck-st" fill-rule="evenodd" clip-rule="evenodd" d="M387.43 190.612C398.808 202.302 398.556 221.003 386.866 232.382L247.802 367.741C236.325 378.912 218.035 378.902 206.571 367.717L149.688 312.218C138.011 300.826 137.781 282.124 149.173 270.448L156.049 263.4C167.442 251.723 186.143 251.493 197.82 262.885L220.364 284.88C224.185 288.609 230.282 288.612 234.107 284.888L338.792 182.993C350.482 171.614 369.183 171.866 380.562 183.557L387.43 190.612Z"/>
+    <g class="eck-a eck-h" opacity="0">
+      <g class="eck-a eck-hr"><rect x="-34.33" y="-34.46" width="138.54" height="68.92" rx="29.54" transform="translate(227.203 339.699) rotate(-135.706)"/></g>
+      <g class="eck-a eck-mn"><rect x="-34.33" y="-34.46" width="253.13" height="68.92" rx="29.54" transform="translate(227.203 339.699) rotate(-44.226)"/></g>
+    </g>
+  </g>
+</svg>
